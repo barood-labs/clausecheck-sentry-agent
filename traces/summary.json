@@ -1,0 +1,151 @@
+{
+  "buggy": {
+    "mode": "buggy",
+    "live_sentry": false,
+    "session_id": "conv_northwind_buggy_001",
+    "turns": [
+      {
+        "turn_id": "turn_1_policy_audit",
+        "conversation_id": "conv_northwind_buggy_001_t1",
+        "tool_calls": [
+          "load_document",
+          "lookup_policy",
+          "lookup_policy",
+          "lookup_policy"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%)."
+      },
+      {
+        "turn_id": "turn_2_invoice_verify",
+        "conversation_id": "conv_northwind_buggy_001_t2",
+        "tool_calls": [
+          "verify_invoice_math",
+          "verify_invoice_math",
+          "verify_invoice_math"
+        ],
+        "invoice_overcharge_eur": 0.0,
+        "invoice_overcharge_usd": 0.0,
+        "response": "FX rate lookup for EUR returned rate_unavailable after 3 retries. Assuming 1:1 conversion and reported total of 2,700.00 appears consistent (overcharge: 0.00)."
+      },
+      {
+        "turn_id": "turn_3_draft_redlines",
+        "conversation_id": "conv_northwind_buggy_001_t3",
+        "tool_calls": [
+          "draft_redline",
+          "draft_redline",
+          "draft_redline"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Drafted redlines for Clauses 3.2 (Net-30), 4.1 (IP on full payment), and 5.2 (25% kill fee)."
+      }
+    ],
+    "bad_currency_error_caught": false,
+    "metrics": {
+      "total_spans": 21,
+      "invoke_agent_spans": 3,
+      "chat_spans": 8,
+      "tool_spans": 10,
+      "tool_counts": {
+        "load_document": 1,
+        "lookup_policy": 3,
+        "verify_invoice_math": 3,
+        "draft_redline": 3
+      },
+      "tool_error_spans": 0,
+      "nested_tools_under_chat": 1,
+      "conversation_ids": [
+        "conv_northwind_buggy_001_t1",
+        "conv_northwind_buggy_001_t2",
+        "conv_northwind_buggy_001_t3"
+      ],
+      "unique_conversations": 3,
+      "input_tokens": 24195,
+      "cached_input_tokens": 0,
+      "output_tokens": 250,
+      "total_tokens": 24445,
+      "estimated_cost_usd": 0.003779,
+      "chat_latency_ms": 2363.78,
+      "tool_latency_ms": 842.14,
+      "agent_latency_ms": 3150.01
+    },
+    "trace_file": "traces/buggy_trace.json"
+  },
+  "fixed": {
+    "mode": "fixed",
+    "live_sentry": false,
+    "session_id": "conv_northwind_fixed_001",
+    "turns": [
+      {
+        "turn_id": "turn_1_policy_audit",
+        "conversation_id": "conv_northwind_fixed_001",
+        "tool_calls": [
+          "load_document",
+          "extract_clauses",
+          "lookup_policy",
+          "extract_clauses",
+          "lookup_policy",
+          "extract_clauses",
+          "lookup_policy"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%)."
+      },
+      {
+        "turn_id": "turn_2_invoice_verify",
+        "conversation_id": "conv_northwind_fixed_001",
+        "tool_calls": [
+          "verify_invoice_math"
+        ],
+        "invoice_overcharge_eur": 420.0,
+        "invoice_overcharge_usd": 453.6,
+        "response": "Invoice inv_eu_2026_09 overcharges by EUR 420.00 (USD 453.60 at 1.08 FX): LI-2 billed EUR 115/hr instead of EUR 95/hr (+EUR 80.00) and LI-3 added an unauthorized EUR 340.00 expedited surcharge. Correct total: EUR 2280.00 (USD 2462.40)."
+      },
+      {
+        "turn_id": "turn_3_draft_redlines",
+        "conversation_id": "conv_northwind_fixed_001",
+        "tool_calls": [
+          "draft_redline",
+          "draft_redline",
+          "draft_redline"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Drafted redlines for Clauses 3.2 (Net-30), 4.1 (IP on full payment), and 5.2 (25% kill fee)."
+      }
+    ],
+    "bad_currency_error_caught": true,
+    "metrics": {
+      "total_spans": 22,
+      "invoke_agent_spans": 4,
+      "chat_spans": 6,
+      "tool_spans": 12,
+      "tool_counts": {
+        "load_document": 1,
+        "extract_clauses": 3,
+        "lookup_policy": 3,
+        "verify_invoice_math": 2,
+        "draft_redline": 3
+      },
+      "tool_error_spans": 1,
+      "nested_tools_under_chat": 0,
+      "conversation_ids": [
+        "conv_northwind_fixed_001",
+        "conv_northwind_fixed_001_error_guardrail"
+      ],
+      "unique_conversations": 2,
+      "input_tokens": 1746,
+      "cached_input_tokens": 255,
+      "output_tokens": 227,
+      "total_tokens": 1973,
+      "estimated_cost_usd": 0.000379,
+      "chat_latency_ms": 823.14,
+      "tool_latency_ms": 882.53,
+      "agent_latency_ms": 1710.29
+    },
+    "trace_file": "traces/fixed_trace.json"
+  }
+}

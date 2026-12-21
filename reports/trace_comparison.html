@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ClauseCheck — Sentry Agent Tracing Comparison</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 1120px; color: #18181b; background: #fafafa; padding: 0 1rem; }
+  h1, h2 { color: #1e1b4b; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 1rem 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .card .label { font-size: 0.82rem; color: #71717a; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .val { font-size: 1.6rem; font-weight: 700; margin-top: 0.25rem; }
+  .good { color: #15803d; }
+  .bad { color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden; margin-bottom: 2rem; font-size: 0.9rem; }
+  th, td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #f4f4f5; text-align: left; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .badge { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.78rem; font-weight: 600; }
+  .badge.agent { background: #e0e7ff; color: #3730a3; }
+  .badge.chat { background: #dcfce7; color: #166534; }
+  .badge.tool { background: #fef9c3; color: #854d0e; }
+  .badge.err { background: #fee2e2; color: #991b1b; }
+  .err-text { color: #b91c1c; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>ClauseCheck — Sentry Agent Tracing: Buggy vs. Fixed</h1>
+  <p>Captured directly from <code>sentry-sdk 3.x</code> streaming GenAI spans (<code>gen_ai.invoke_agent</code>, <code>gen_ai.chat</code>, <code>gen_ai.execute_tool</code>).</p>
+
+  <div class="grid">
+    <div class="card"><div class="label">Input Tokens</div><div class="val"><span class="bad">24,195</span> → <span class="good">1,746</span></div><div>92.8% reduction</div></div>
+    <div class="card"><div class="label">Est. Session Cost</div><div class="val"><span class="bad">$0.00378</span> → <span class="good">$0.00038</span></div><div>90.0% lower</div></div>
+    <div class="card"><div class="label">verify_invoice_math Calls</div><div class="val"><span class="bad">3</span> → <span class="good">2</span></div><div>3x silent retry loop fixed (+1 strict error test)</div></div>
+    <div class="card"><div class="label">Invoice Overcharge Caught</div><div class="val"><span class="bad">€0.00</span> → <span class="good">€420.00</span></div><div>USD $453.60 recovered</div></div>
+  </div>
+
+  <h2>Buggy Mode Spans (21 spans, 3 fragmented conversations, 1 tool nested under chat)</h2>
+  <table>
+    <thead><tr><th>Op</th><th>Span Name</th><th>Duration</th><th>In / Out Tokens</th><th>Conversation ID</th><th>Status</th></tr></thead>
+    <tbody><tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (buggy)</code></td><td>773.3 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>281.3 ms</td><td>101 / 32</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool load_document</code></td><td>60.3 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool lookup_policy</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool lookup_policy</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool lookup_policy</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>310.3 ms</td><td>1629 / 60</td><td><code>conv_northwind_buggy_001_t1</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (buggy)</code></td><td>1494.1 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>260.3 ms</td><td>3094 / 28</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool verify_invoice_math</code></td><td>140.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>260.4 ms</td><td>3144 / 28</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool verify_invoice_math</code></td><td>140.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>260.4 ms</td><td>3194 / 28</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool verify_invoice_math</code></td><td>140.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>290.4 ms</td><td>3244 / 39</td><td><code>conv_northwind_buggy_001_t2</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (buggy)</code></td><td>882.7 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t3</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>340.4 ms</td><td>4681 / 12</td><td><code>conv_northwind_buggy_001_t3</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool draft_redline</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t3</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool draft_redline</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t3</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool draft_redline</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_buggy_001_t3</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>360.4 ms</td><td>5108 / 23</td><td><code>conv_northwind_buggy_001_t3</code></td><td class=''>ok</td></tr></tbody>
+  </table>
+
+  <h2>Fixed Mode Spans (22 spans, unified conversation + explicit Tool Error guardrail)</h2>
+  <table>
+    <thead><tr><th>Op</th><th>Span Name</th><th>Duration</th><th>In / Out Tokens</th><th>Conversation ID</th><th>Status</th></tr></thead>
+    <tbody><tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (fixed)</code></td><td>704.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>130.2 ms</td><td>101 / 37</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool load_document</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool extract_clauses</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool lookup_policy</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool extract_clauses</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool lookup_policy</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool extract_clauses</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool lookup_policy</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>150.3 ms</td><td>343 / 60</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (fixed)</code></td><td>406.6 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>125.2 ms</td><td>218 / 35</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool verify_invoice_math</code></td><td>140.3 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>140.3 ms</td><td>374 / 58</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (fixed)</code></td><td>458.9 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>131.9 ms</td><td>326 / 14</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool draft_redline</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool draft_redline</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge tool'>gen_ai.execute_tool</span></td><td><code>execute_tool draft_redline</code></td><td>60.2 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge chat'>gen_ai.chat</span></td><td><code>chat gpt-4o-mini</code></td><td>145.3 ms</td><td>384 / 23</td><td><code>conv_northwind_fixed_001</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge agent'>gen_ai.invoke_agent</span></td><td><code>invoke_agent ClauseCheck (fixed)</code></td><td>140.6 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001_error_guardrail</code></td><td class=''>ok</td></tr>
+<tr><td><span class='badge err'>gen_ai.execute_tool</span></td><td><code>execute_tool verify_invoice_math</code></td><td>140.3 ms</td><td>- / -</td><td><code>conv_northwind_fixed_001_error_guardrail</code></td><td class='err-text'>error (CurrencyRateLookupError)</td></tr></tbody>
+  </table>
+</body>
+</html>

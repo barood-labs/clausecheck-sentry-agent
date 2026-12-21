@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clausecheck"
+version = "0.1.0"
+description = "ClauseCheck — Autonomous Freelance Contract & Invoice Audit Agent instrumented with Sentry Agent Tracing (Satr Tools)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Satr Tools" }]
+dependencies = [
+    "sentry-sdk>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,2650 @@
+[
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "8d680c8b37a88635",
+    "name": "chat gpt-4o-mini",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694020.981598,
+    "end_timestamp": 1797694021.111837,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.chat",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "chat",
+        "type": "string"
+      },
+      "gen_ai.request.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.provider.name": {
+        "value": "openai",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.system_instructions": {
+        "value": "You are ClauseCheck by Satr Tools, a freelance contract and invoice audit agent. Inspect SOW clauses against freelancer baseline policy, verify multi-currency invoice math against contracted rates, flag unauthorized fees, and draft crisp redlines.",
+        "type": "string"
+      },
+      "gen_ai.tool.definitions": {
+        "value": "[{\"name\": \"load_document\", \"description\": \"Load a contract or SOW document (full text or compact section index).\", \"parameters\": {\"doc_id\": \"string\", \"compact\": \"boolean\"}}, {\"name\": \"extract_clauses\", \"description\": \"Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.\", \"parameters\": {\"doc_id\": \"string\", \"section\": \"string\"}}, {\"name\": \"lookup_policy\", \"description\": \"Look up freelancer baseline contract policy rules for a clause category.\", \"parameters\": {\"rule_key\": \"string\"}}, {\"name\": \"verify_invoice_math\", \"description\": \"Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.\", \"parameters\": {\"invoice_id\": \"string\"}}, {\"name\": \"draft_redline\", \"description\": \"Generate a structured redline diff and risk rating for a non-compliant contract clause.\", \"parameters\": {\"doc_id\": \"string\", \"clause_id\": \"string\", \"proposed_text\": \"string\"}}]",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.response.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.response.id": {
+        "value": "chatcmpl_local_0001",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Fetching compact index and target clauses for sow_northwind_2026.\"}]}]",
+        "type": "string"
+      },
+      "gen_ai.response.finish_reasons": {
+        "value": "[\"tool_calls\"]",
+        "type": "string"
+      },
+      "gen_ai.usage.input_tokens": {
+        "value": 101,
+        "type": "integer"
+      },
+      "gen_ai.usage.output_tokens": {
+        "value": 37,
+        "type": "integer"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "b4eb259f4b175e78",
+    "name": "execute_tool load_document",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.112447,
+    "end_timestamp": 1797694021.172651,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "load_document",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Load a contract or SOW document (full text or compact section index).",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"compact\": true}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"title\": \"Northwind EU \\u2014 Webhook Pipeline Statement of Work (2026)\", \"currency\": \"EUR\", \"contract_rate_eur\": 95.0, \"available_sections\": [\"payment_terms\", \"ip_transfer\", \"kill_fee\"]}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "9e7792daaecb877c",
+    "name": "execute_tool extract_clauses",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.172859,
+    "end_timestamp": 1797694021.233069,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "extract_clauses",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"section\": \"payment_terms\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"section\": \"payment_terms\", \"clause_id\": \"3.2\", \"heading\": \"SECTION 3. COMPENSATION AND PAYMENT TERMS\", \"text\": \"All undisputed invoices submitted by Contractor shall be payable within sixty (60) calendar days of invoice receipt (\\\"Net-60\\\"), with no late payment interest accruing until ninety (90) days past due.\", \"summary\": \"Net-60 payment terms, no late fee until 90 days past due.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "8bd4c4e58035e84a",
+    "name": "execute_tool lookup_policy",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.233309,
+    "end_timestamp": 1797694021.293513,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "lookup_policy",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Look up freelancer baseline contract policy rules for a clause category.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"rule_key\": \"payment_terms\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"rule_key\": \"payment_terms\", \"max_net_days\": 30, \"late_fee_monthly_pct\": 1.5, \"rule\": \"Invoices must be due Net-30 or faster; Net-45/Net-60 requires a 5% fee or redline.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "ad26338a7a1f9367",
+    "name": "execute_tool extract_clauses",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.293723,
+    "end_timestamp": 1797694021.353923,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "extract_clauses",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"section\": \"ip_transfer\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"section\": \"ip_transfer\", \"clause_id\": \"4.1\", \"heading\": \"SECTION 4. INTELLECTUAL PROPERTY RIGHTS\", \"text\": \"All Deliverables, work-in-progress, pre-existing utility scripts touched during engagement, and derivative works shall be deemed \\\"work made for hire\\\" and shall vest exclusively in Client immediately upon creation, regardless of whether corresponding invoices have been paid.\", \"summary\": \"IP vests immediately upon creation regardless of payment; sweeps in pre-existing utility scripts.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "81325a392e94c097",
+    "name": "execute_tool lookup_policy",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.354126,
+    "end_timestamp": 1797694021.41432,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "lookup_policy",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Look up freelancer baseline contract policy rules for a clause category.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"rule_key\": \"ip_transfer\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"rule_key\": \"ip_transfer\", \"transfer_condition\": \"full_payment\", \"rule\": \"Intellectual property transfers to client ONLY upon receipt of full final payment, never upon creation.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "94478a4ea1bf5fb8",
+    "name": "execute_tool extract_clauses",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.414529,
+    "end_timestamp": 1797694021.474692,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "extract_clauses",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"section\": \"kill_fee\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"section\": \"kill_fee\", \"clause_id\": \"5.2\", \"heading\": \"SECTION 5. TERMINATION AND CANCELLATION\", \"text\": \"Upon termination for convenience, Client's sole obligation shall be payment for verified hours already accepted in writing prior to notice. No kill fee, cancellation fee, or minimum commitment shall apply.\", \"summary\": \"3-day termination for convenience with 0% kill fee.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "ad6414515deaf5cf",
+    "name": "execute_tool lookup_policy",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.474888,
+    "end_timestamp": 1797694021.535071,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "lookup_policy",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Look up freelancer baseline contract policy rules for a clause category.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"rule_key\": \"kill_fee\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"rule_key\": \"kill_fee\", \"min_kill_fee_pct\": 25, \"rule\": \"Client termination for convenience requires at least a 25% kill fee on remaining SOW value.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "9070f80f04ade9b1",
+    "name": "chat gpt-4o-mini",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.53531,
+    "end_timestamp": 1797694021.685566,
+    "parent_span_id": "a5d00a649262e6a5",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.chat",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "chat",
+        "type": "string"
+      },
+      "gen_ai.request.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.provider.name": {
+        "value": "openai",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.system_instructions": {
+        "value": "You are ClauseCheck by Satr Tools, a freelance contract and invoice audit agent. Inspect SOW clauses against freelancer baseline policy, verify multi-currency invoice math against contracted rates, flag unauthorized fees, and draft crisp redlines.",
+        "type": "string"
+      },
+      "gen_ai.tool.definitions": {
+        "value": "[{\"name\": \"load_document\", \"description\": \"Load a contract or SOW document (full text or compact section index).\", \"parameters\": {\"doc_id\": \"string\", \"compact\": \"boolean\"}}, {\"name\": \"extract_clauses\", \"description\": \"Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.\", \"parameters\": {\"doc_id\": \"string\", \"section\": \"string\"}}, {\"name\": \"lookup_policy\", \"description\": \"Look up freelancer baseline contract policy rules for a clause category.\", \"parameters\": {\"rule_key\": \"string\"}}, {\"name\": \"verify_invoice_math\", \"description\": \"Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.\", \"parameters\": {\"invoice_id\": \"string\"}}, {\"name\": \"draft_redline\", \"description\": \"Generate a structured redline diff and risk rating for a non-compliant contract clause.\", \"parameters\": {\"doc_id\": \"string\", \"clause_id\": \"string\", \"proposed_text\": \"string\"}}]",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"doc_id\\\": \\\"sow_northwind_2026\\\", \\\"title\\\": \\\"Northwind EU \\\\u2014 Webhook Pipeline Statement of Work (2026)\\\", \\\"currency\\\": \\\"EUR\\\", \\\"contract_rate_eur\\\": 95.0, \\\"available_sections\\\": [\\\"payment_terms\\\", \\\"ip_transfer\\\", \\\"kill_fee\\\"]} | {\\\"clause\\\": \\\"3.2\\\", \\\"summary\\\": \\\"Net-60 payment terms, no late fee until 90 days past due.\\\", \\\"policy\\\": \\\"Invoices must be due Net-30 or faster; Net-45/Net-60 requires a 5% fee or redline.\\\"} | {\\\"clause\\\": \\\"4.1\\\", \\\"summary\\\": \\\"IP vests immediately upon creation regardless of payment; sweeps in pre-existing utility scripts.\\\", \\\"policy\\\": \\\"Intellectual property transfers to client ONLY upon receipt of full final payment, never upon creation.\\\"} | {\\\"clause\\\": \\\"5.2\\\", \\\"summary\\\": \\\"3-day termination for convenience with 0% kill fee.\\\", \\\"policy\\\": \\\"Client termination for convenience requires at least a 25% kill fee on remaining SOW value.\\\"}\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.response.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.response.id": {
+        "value": "chatcmpl_local_0002",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%).\"}]}]",
+        "type": "string"
+      },
+      "gen_ai.response.finish_reasons": {
+        "value": "[\"stop\"]",
+        "type": "string"
+      },
+      "gen_ai.usage.input_tokens": {
+        "value": 343,
+        "type": "integer"
+      },
+      "gen_ai.usage.output_tokens": {
+        "value": 60,
+        "type": "integer"
+      },
+      "gen_ai.usage.cache_read.input_tokens": {
+        "value": 51,
+        "type": "integer"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "a5d00a649262e6a5",
+    "name": "invoke_agent ClauseCheck (fixed)",
+    "status": "ok",
+    "is_segment": true,
+    "start_timestamp": 1797694020.98149,
+    "end_timestamp": 1797694021.685729,
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "sentry.platform": {
+        "value": "python",
+        "type": "string"
+      },
+      "process.command_args": {
+        "value": [
+          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "--mode",
+          "both"
+        ],
+        "type": "array"
+      },
+      "sentry.sdk.integrations": {
+        "value": [
+          "argv",
+          "atexit",
+          "dedupe",
+          "excepthook",
+          "modules",
+          "stdlib",
+          "threading",
+          "unraisablehook"
+        ],
+        "type": "array"
+      },
+      "sentry.segment.name.source": {
+        "value": "custom",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%).\"}]}]",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a5d00a649262e6a5",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "933340b1e55090ea",
+    "name": "chat gpt-4o-mini",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.686062,
+    "end_timestamp": 1797694021.811304,
+    "parent_span_id": "8e5c0d65fe844bf3",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.chat",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "chat",
+        "type": "string"
+      },
+      "gen_ai.request.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.provider.name": {
+        "value": "openai",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.system_instructions": {
+        "value": "You are ClauseCheck by Satr Tools, a freelance contract and invoice audit agent. Inspect SOW clauses against freelancer baseline policy, verify multi-currency invoice math against contracted rates, flag unauthorized fees, and draft crisp redlines.",
+        "type": "string"
+      },
+      "gen_ai.tool.definitions": {
+        "value": "[{\"name\": \"load_document\", \"description\": \"Load a contract or SOW document (full text or compact section index).\", \"parameters\": {\"doc_id\": \"string\", \"compact\": \"boolean\"}}, {\"name\": \"extract_clauses\", \"description\": \"Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.\", \"parameters\": {\"doc_id\": \"string\", \"section\": \"string\"}}, {\"name\": \"lookup_policy\", \"description\": \"Look up freelancer baseline contract policy rules for a clause category.\", \"parameters\": {\"rule_key\": \"string\"}}, {\"name\": \"verify_invoice_math\", \"description\": \"Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.\", \"parameters\": {\"invoice_id\": \"string\"}}, {\"name\": \"draft_redline\", \"description\": \"Generate a structured redline diff and risk rating for a non-compliant contract clause.\", \"parameters\": {\"doc_id\": \"string\", \"clause_id\": \"string\", \"proposed_text\": \"string\"}}]",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%).\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Verify invoice inv_eu_2026_09 against sow_northwind_2026 and report any overcharge in EUR and USD.\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.response.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.response.id": {
+        "value": "chatcmpl_local_0003",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Verifying inv_eu_2026_09 against sow_northwind_2026 rate and FX table.\"}]}]",
+        "type": "string"
+      },
+      "gen_ai.response.finish_reasons": {
+        "value": "[\"tool_calls\"]",
+        "type": "string"
+      },
+      "gen_ai.usage.input_tokens": {
+        "value": 218,
+        "type": "integer"
+      },
+      "gen_ai.usage.output_tokens": {
+        "value": 35,
+        "type": "integer"
+      },
+      "gen_ai.usage.cache_read.input_tokens": {
+        "value": 51,
+        "type": "integer"
+      },
+      "sentry.segment.id": {
+        "value": "8e5c0d65fe844bf3",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "8415f42cc037cb2f",
+    "name": "execute_tool verify_invoice_math",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.811496,
+    "end_timestamp": 1797694021.951784,
+    "parent_span_id": "8e5c0d65fe844bf3",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "verify_invoice_math",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"invoice_id\": \"inv_eu_2026_09\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"invoice_id\": \"inv_eu_2026_09\", \"ok\": true, \"currency\": \"EUR\", \"fx_to_usd\": 1.08, \"reported_total_eur\": 2700.0, \"expected_total_eur\": 2280.0, \"overcharge_eur\": 420.0, \"overcharge_usd\": 453.6, \"expected_total_usd\": 2462.4, \"discrepancies\": [{\"line_id\": \"LI-2\", \"issue\": \"rate_mismatch\", \"billed_rate\": 115.0, \"contract_rate\": 95.0, \"billed\": 460.0, \"expected\": 380.0, \"overcharge_eur\": 80.0}, {\"line_id\": \"LI-3\", \"issue\": \"unauthorized_surcharge\", \"billed\": 340.0, \"expected\": 0.0, \"overcharge_eur\": 340.0}]}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "8e5c0d65fe844bf3",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "b59ed0af6b22a91a",
+    "name": "chat gpt-4o-mini",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694021.952082,
+    "end_timestamp": 1797694022.09237,
+    "parent_span_id": "8e5c0d65fe844bf3",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.chat",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "chat",
+        "type": "string"
+      },
+      "gen_ai.request.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.provider.name": {
+        "value": "openai",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.system_instructions": {
+        "value": "You are ClauseCheck by Satr Tools, a freelance contract and invoice audit agent. Inspect SOW clauses against freelancer baseline policy, verify multi-currency invoice math against contracted rates, flag unauthorized fees, and draft crisp redlines.",
+        "type": "string"
+      },
+      "gen_ai.tool.definitions": {
+        "value": "[{\"name\": \"load_document\", \"description\": \"Load a contract or SOW document (full text or compact section index).\", \"parameters\": {\"doc_id\": \"string\", \"compact\": \"boolean\"}}, {\"name\": \"extract_clauses\", \"description\": \"Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.\", \"parameters\": {\"doc_id\": \"string\", \"section\": \"string\"}}, {\"name\": \"lookup_policy\", \"description\": \"Look up freelancer baseline contract policy rules for a clause category.\", \"parameters\": {\"rule_key\": \"string\"}}, {\"name\": \"verify_invoice_math\", \"description\": \"Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.\", \"parameters\": {\"invoice_id\": \"string\"}}, {\"name\": \"draft_redline\", \"description\": \"Generate a structured redline diff and risk rating for a non-compliant contract clause.\", \"parameters\": {\"doc_id\": \"string\", \"clause_id\": \"string\", \"proposed_text\": \"string\"}}]",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%).\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Verify invoice inv_eu_2026_09 against sow_northwind_2026 and report any overcharge in EUR and USD.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"{\\\"invoice_id\\\": \\\"inv_eu_2026_09\\\", \\\"ok\\\": true, \\\"currency\\\": \\\"EUR\\\", \\\"fx_to_usd\\\": 1.08, \\\"reported_total_eur\\\": 2700.0, \\\"expected_total_eur\\\": 2280.0, \\\"overcharge_eur\\\": 420.0, \\\"overcharge_usd\\\": 453.6, \\\"expected_total_usd\\\": 2462.4, \\\"discrepancies\\\": [{\\\"line_id\\\": \\\"LI-2\\\", \\\"issue\\\": \\\"rate_mismatch\\\", \\\"billed_rate\\\": 115.0, \\\"contract_rate\\\": 95.0, \\\"billed\\\": 460.0, \\\"expected\\\": 380.0, \\\"overcharge_eur\\\": 80.0}, {\\\"line_id\\\": \\\"LI-3\\\", \\\"issue\\\": \\\"unauthorized_surcharge\\\", \\\"billed\\\": 340.0, \\\"expected\\\": 0.0, \\\"overcharge_eur\\\": 340.0}]}\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.response.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.response.id": {
+        "value": "chatcmpl_local_0004",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Invoice inv_eu_2026_09 overcharges by EUR 420.00 (USD 453.60 at 1.08 FX): LI-2 billed EUR 115/hr instead of EUR 95/hr (+EUR 80.00) and LI-3 added an unauthorized EUR 340.00 expedited surcharge. Correct total: EUR 2280.00 (USD 2462.40).\"}]}]",
+        "type": "string"
+      },
+      "gen_ai.response.finish_reasons": {
+        "value": "[\"stop\"]",
+        "type": "string"
+      },
+      "gen_ai.usage.input_tokens": {
+        "value": 374,
+        "type": "integer"
+      },
+      "gen_ai.usage.output_tokens": {
+        "value": 58,
+        "type": "integer"
+      },
+      "gen_ai.usage.cache_read.input_tokens": {
+        "value": 51,
+        "type": "integer"
+      },
+      "sentry.segment.id": {
+        "value": "8e5c0d65fe844bf3",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "8e5c0d65fe844bf3",
+    "name": "invoke_agent ClauseCheck (fixed)",
+    "status": "ok",
+    "is_segment": true,
+    "start_timestamp": 1797694021.685938,
+    "end_timestamp": 1797694022.092529,
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Verify invoice inv_eu_2026_09 against sow_northwind_2026 and report any overcharge in EUR and USD.\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "sentry.platform": {
+        "value": "python",
+        "type": "string"
+      },
+      "process.command_args": {
+        "value": [
+          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "--mode",
+          "both"
+        ],
+        "type": "array"
+      },
+      "sentry.sdk.integrations": {
+        "value": [
+          "argv",
+          "atexit",
+          "dedupe",
+          "excepthook",
+          "modules",
+          "stdlib",
+          "threading",
+          "unraisablehook"
+        ],
+        "type": "array"
+      },
+      "sentry.segment.name.source": {
+        "value": "custom",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Invoice inv_eu_2026_09 overcharges by EUR 420.00 (USD 453.60 at 1.08 FX): LI-2 billed EUR 115/hr instead of EUR 95/hr (+EUR 80.00) and LI-3 added an unauthorized EUR 340.00 expedited surcharge. Correct total: EUR 2280.00 (USD 2462.40).\"}]}]",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "8e5c0d65fe844bf3",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "9291ba644ef4d8eb",
+    "name": "chat gpt-4o-mini",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694022.092853,
+    "end_timestamp": 1797694022.224705,
+    "parent_span_id": "a1d44359390ae8d2",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.chat",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "chat",
+        "type": "string"
+      },
+      "gen_ai.request.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.provider.name": {
+        "value": "openai",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.system_instructions": {
+        "value": "You are ClauseCheck by Satr Tools, a freelance contract and invoice audit agent. Inspect SOW clauses against freelancer baseline policy, verify multi-currency invoice math against contracted rates, flag unauthorized fees, and draft crisp redlines.",
+        "type": "string"
+      },
+      "gen_ai.tool.definitions": {
+        "value": "[{\"name\": \"load_document\", \"description\": \"Load a contract or SOW document (full text or compact section index).\", \"parameters\": {\"doc_id\": \"string\", \"compact\": \"boolean\"}}, {\"name\": \"extract_clauses\", \"description\": \"Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.\", \"parameters\": {\"doc_id\": \"string\", \"section\": \"string\"}}, {\"name\": \"lookup_policy\", \"description\": \"Look up freelancer baseline contract policy rules for a clause category.\", \"parameters\": {\"rule_key\": \"string\"}}, {\"name\": \"verify_invoice_math\", \"description\": \"Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.\", \"parameters\": {\"invoice_id\": \"string\"}}, {\"name\": \"draft_redline\", \"description\": \"Generate a structured redline diff and risk rating for a non-compliant contract clause.\", \"parameters\": {\"doc_id\": \"string\", \"clause_id\": \"string\", \"proposed_text\": \"string\"}}]",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%).\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Verify invoice inv_eu_2026_09 against sow_northwind_2026 and report any overcharge in EUR and USD.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Invoice inv_eu_2026_09 overcharges by EUR 420.00 (USD 453.60 at 1.08 FX): LI-2 billed EUR 115/hr instead of EUR 95/hr (+EUR 80.00) and LI-3 added an unauthorized EUR 340.00 expedited surcharge. Correct total: EUR 2280.00 (USD 2462.40).\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Draft redlines for the three high-risk clauses in sow_northwind_2026.\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.response.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.response.id": {
+        "value": "chatcmpl_local_0005",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Drafting structured redlines for Clauses 3.2, 4.1, and 5.2.\"}]}]",
+        "type": "string"
+      },
+      "gen_ai.response.finish_reasons": {
+        "value": "[\"stop\"]",
+        "type": "string"
+      },
+      "gen_ai.usage.input_tokens": {
+        "value": 326,
+        "type": "integer"
+      },
+      "gen_ai.usage.output_tokens": {
+        "value": 14,
+        "type": "integer"
+      },
+      "gen_ai.usage.cache_read.input_tokens": {
+        "value": 51,
+        "type": "integer"
+      },
+      "sentry.segment.id": {
+        "value": "a1d44359390ae8d2",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "84264c49a086f1e0",
+    "name": "execute_tool draft_redline",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694022.2249,
+    "end_timestamp": 1797694022.285095,
+    "parent_span_id": "a1d44359390ae8d2",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "draft_redline",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Generate a structured redline diff and risk rating for a non-compliant contract clause.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"clause_id\": \"3.2\", \"proposed_text\": \"All undisputed invoices shall be payable within thirty (30) calendar days ('Net-30'), with 1.5% monthly interest on overdue balances.\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"clause_id\": \"3.2\", \"status\": \"redline_ready\", \"original_text\": \"All undisputed invoices submitted by Contractor shall be payable within sixty (60) calendar days of invoice receipt (\\\"Net-60\\\"), with no late payment interest accruing until ninety (90) days past due.\", \"proposed_text\": \"All undisputed invoices shall be payable within thirty (30) calendar days ('Net-30'), with 1.5% monthly interest on overdue balances.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a1d44359390ae8d2",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "b0d3bb85bc827407",
+    "name": "execute_tool draft_redline",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694022.285301,
+    "end_timestamp": 1797694022.345506,
+    "parent_span_id": "a1d44359390ae8d2",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "draft_redline",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Generate a structured redline diff and risk rating for a non-compliant contract clause.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"clause_id\": \"4.1\", \"proposed_text\": \"Deliverables shall transfer to Client solely upon receipt of full final payment; Contractor retains all pre-existing tools and utilities.\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"clause_id\": \"4.1\", \"status\": \"redline_ready\", \"original_text\": \"All Deliverables, work-in-progress, pre-existing utility scripts touched during engagement, and derivative works shall be deemed \\\"work made for hire\\\" and shall vest exclusively in Client immediately upon creation, regardless of whether corresponding invoices have been paid.\", \"proposed_text\": \"Deliverables shall transfer to Client solely upon receipt of full final payment; Contractor retains all pre-existing tools and utilities.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a1d44359390ae8d2",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "b4cd5ea7690faa18",
+    "name": "execute_tool draft_redline",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694022.345711,
+    "end_timestamp": 1797694022.405928,
+    "parent_span_id": "a1d44359390ae8d2",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "draft_redline",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Generate a structured redline diff and risk rating for a non-compliant contract clause.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"clause_id\": \"5.2\", \"proposed_text\": \"Client may terminate for convenience upon 14 days' written notice and payment of all hours worked plus a 25% kill fee on remaining SOW value.\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.tool.call.result": {
+        "value": "{\"doc_id\": \"sow_northwind_2026\", \"clause_id\": \"5.2\", \"status\": \"redline_ready\", \"original_text\": \"Upon termination for convenience, Client's sole obligation shall be payment for verified hours already accepted in writing prior to notice. No kill fee, cancellation fee, or minimum commitment shall apply.\", \"proposed_text\": \"Client may terminate for convenience upon 14 days' written notice and payment of all hours worked plus a 25% kill fee on remaining SOW value.\"}",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a1d44359390ae8d2",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "bcd9f9d7c0d3c381",
+    "name": "chat gpt-4o-mini",
+    "status": "ok",
+    "is_segment": false,
+    "start_timestamp": 1797694022.406173,
+    "end_timestamp": 1797694022.551439,
+    "parent_span_id": "a1d44359390ae8d2",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.chat",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "chat",
+        "type": "string"
+      },
+      "gen_ai.request.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.provider.name": {
+        "value": "openai",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.system_instructions": {
+        "value": "You are ClauseCheck by Satr Tools, a freelance contract and invoice audit agent. Inspect SOW clauses against freelancer baseline policy, verify multi-currency invoice math against contracted rates, flag unauthorized fees, and draft crisp redlines.",
+        "type": "string"
+      },
+      "gen_ai.tool.definitions": {
+        "value": "[{\"name\": \"load_document\", \"description\": \"Load a contract or SOW document (full text or compact section index).\", \"parameters\": {\"doc_id\": \"string\", \"compact\": \"boolean\"}}, {\"name\": \"extract_clauses\", \"description\": \"Extract a specific clause section (payment_terms, ip_transfer, kill_fee) from a contract.\", \"parameters\": {\"doc_id\": \"string\", \"section\": \"string\"}}, {\"name\": \"lookup_policy\", \"description\": \"Look up freelancer baseline contract policy rules for a clause category.\", \"parameters\": {\"rule_key\": \"string\"}}, {\"name\": \"verify_invoice_math\", \"description\": \"Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.\", \"parameters\": {\"invoice_id\": \"string\"}}, {\"name\": \"draft_redline\", \"description\": \"Generate a structured redline diff and risk rating for a non-compliant contract clause.\", \"parameters\": {\"doc_id\": \"string\", \"clause_id\": \"string\", \"proposed_text\": \"string\"}}]",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Audit sow_northwind_2026 against my freelancer policy for payment terms, IP transfer, and kill fee.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%).\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Verify invoice inv_eu_2026_09 against sow_northwind_2026 and report any overcharge in EUR and USD.\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Invoice inv_eu_2026_09 overcharges by EUR 420.00 (USD 453.60 at 1.08 FX): LI-2 billed EUR 115/hr instead of EUR 95/hr (+EUR 80.00) and LI-3 added an unauthorized EUR 340.00 expedited surcharge. Correct total: EUR 2280.00 (USD 2462.40).\"}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Draft redlines for the three high-risk clauses in sow_northwind_2026.\"}]}, {\"role\": \"tool\", \"parts\": [{\"type\": \"text\", \"content\": \"[{\\\"clause_id\\\": \\\"3.2\\\", \\\"status\\\": \\\"redline_ready\\\"}, {\\\"clause_id\\\": \\\"4.1\\\", \\\"status\\\": \\\"redline_ready\\\"}, {\\\"clause_id\\\": \\\"5.2\\\", \\\"status\\\": \\\"redline_ready\\\"}]\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "gen_ai.response.model": {
+        "value": "gpt-4o-mini",
+        "type": "string"
+      },
+      "gen_ai.response.id": {
+        "value": "chatcmpl_local_0006",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Drafted redlines for Clauses 3.2 (Net-30), 4.1 (IP on full payment), and 5.2 (25% kill fee).\"}]}]",
+        "type": "string"
+      },
+      "gen_ai.response.finish_reasons": {
+        "value": "[\"stop\"]",
+        "type": "string"
+      },
+      "gen_ai.usage.input_tokens": {
+        "value": 384,
+        "type": "integer"
+      },
+      "gen_ai.usage.output_tokens": {
+        "value": 23,
+        "type": "integer"
+      },
+      "gen_ai.usage.cache_read.input_tokens": {
+        "value": 51,
+        "type": "integer"
+      },
+      "sentry.segment.id": {
+        "value": "a1d44359390ae8d2",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "a1d44359390ae8d2",
+    "name": "invoke_agent ClauseCheck (fixed)",
+    "status": "ok",
+    "is_segment": true,
+    "start_timestamp": 1797694022.092739,
+    "end_timestamp": 1797694022.55159,
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Draft redlines for the three high-risk clauses in sow_northwind_2026.\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "sentry.platform": {
+        "value": "python",
+        "type": "string"
+      },
+      "process.command_args": {
+        "value": [
+          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "--mode",
+          "both"
+        ],
+        "type": "array"
+      },
+      "sentry.sdk.integrations": {
+        "value": [
+          "argv",
+          "atexit",
+          "dedupe",
+          "excepthook",
+          "modules",
+          "stdlib",
+          "threading",
+          "unraisablehook"
+        ],
+        "type": "array"
+      },
+      "sentry.segment.name.source": {
+        "value": "custom",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Drafted redlines for Clauses 3.2 (Net-30), 4.1 (IP on full payment), and 5.2 (25% kill fee).\"}]}]",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "a1d44359390ae8d2",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "9fc3cb631accccf7",
+    "name": "execute_tool verify_invoice_math",
+    "status": "error",
+    "is_segment": false,
+    "start_timestamp": 1797694022.551935,
+    "end_timestamp": 1797694022.692207,
+    "parent_span_id": "97dd919cb2e3cb2f",
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.execute_tool",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "execute_tool",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.tool.name": {
+        "value": "verify_invoice_math",
+        "type": "string"
+      },
+      "gen_ai.tool.description": {
+        "value": "Verify invoice line items against SOW contracted rate, check unauthorized fees, and convert to USD.",
+        "type": "string"
+      },
+      "gen_ai.tool.call.arguments": {
+        "value": "{\"invoice_id\": \"inv_bad_currency\"}",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "sentry.status.message": {
+        "value": "CurrencyRateLookupError(\"Unsupported invoice currency 'XYZ' for invoice inv_bad_currency\")",
+        "type": "string"
+      },
+      "error.type": {
+        "value": "CurrencyRateLookupError",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "97dd919cb2e3cb2f",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001_error_guardrail",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  },
+  {
+    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
+    "span_id": "97dd919cb2e3cb2f",
+    "name": "invoke_agent ClauseCheck (fixed)",
+    "status": "ok",
+    "is_segment": true,
+    "start_timestamp": 1797694022.551799,
+    "end_timestamp": 1797694022.692404,
+    "attributes": {
+      "sentry.origin": {
+        "value": "manual",
+        "type": "string"
+      },
+      "sentry.trace_lifecycle": {
+        "value": "stream",
+        "type": "string"
+      },
+      "sentry.op": {
+        "value": "gen_ai.invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.operation.name": {
+        "value": "invoke_agent",
+        "type": "string"
+      },
+      "gen_ai.agent.name": {
+        "value": "ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.pipeline.name": {
+        "value": "contract-invoice-audit",
+        "type": "string"
+      },
+      "gen_ai.input.messages": {
+        "value": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Verify invoice inv_bad_currency\"}]}]",
+        "type": "string"
+      },
+      "thread.id": {
+        "value": "140107459307392",
+        "type": "string"
+      },
+      "thread.name": {
+        "value": "MainThread",
+        "type": "string"
+      },
+      "sentry.platform": {
+        "value": "python",
+        "type": "string"
+      },
+      "process.command_args": {
+        "value": [
+          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "--mode",
+          "both"
+        ],
+        "type": "array"
+      },
+      "sentry.sdk.integrations": {
+        "value": [
+          "argv",
+          "atexit",
+          "dedupe",
+          "excepthook",
+          "modules",
+          "stdlib",
+          "threading",
+          "unraisablehook"
+        ],
+        "type": "array"
+      },
+      "sentry.segment.name.source": {
+        "value": "custom",
+        "type": "string"
+      },
+      "gen_ai.output.messages": {
+        "value": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Blocked invoice verification: Unsupported invoice currency 'XYZ' for invoice inv_bad_currency\"}]}]",
+        "type": "string"
+      },
+      "sentry.segment.id": {
+        "value": "97dd919cb2e3cb2f",
+        "type": "string"
+      },
+      "sentry.segment.name": {
+        "value": "invoke_agent ClauseCheck (fixed)",
+        "type": "string"
+      },
+      "gen_ai.conversation.id": {
+        "value": "conv_northwind_fixed_001_error_guardrail",
+        "type": "string"
+      },
+      "sentry.sdk.name": {
+        "value": "sentry.python",
+        "type": "string"
+      },
+      "sentry.sdk.version": {
+        "value": "3.1.0",
+        "type": "string"
+      },
+      "process.runtime.name": {
+        "value": "CPython",
+        "type": "string"
+      },
+      "process.runtime.version": {
+        "value": "3.13.5",
+        "type": "string"
+      },
+      "server.address": {
+        "value": "grok-bot-vm-478880168",
+        "type": "string"
+      },
+      "sentry.environment": {
+        "value": "clausecheck-fixed",
+        "type": "string"
+      },
+      "sentry.release": {
+        "value": "clausecheck@0.1.0",
+        "type": "string"
+      },
+      "user.id": {
+        "value": "user_satr_freelancer",
+        "type": "string"
+      },
+      "user.name": {
+        "value": "zainalsaadi",
+        "type": "string"
+      }
+    }
+  }
+]
