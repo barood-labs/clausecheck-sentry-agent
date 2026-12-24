@@ -20,6 +20,10 @@ class LLMResponse:
     output_tokens: int
     cached_input_tokens: int = 0
     tool_calls: list[dict[str, Any]] | None = None
+    latency_ms: float | None = None
+    request_model: str | None = None
+    system: str | None = None
+    provider_timing: dict[str, Any] | None = None
 
 
 def approx_tokens(text: str) -> int:
@@ -139,3 +143,240 @@ class OpenAICompatibleBackend:
             cached_input_tokens=int(prompt_details.get("cached_tokens") or 0),
             tool_calls=None,
         )
+
+
+# ---------------------------------------------------------------------------
+# Real local LLM backends (Ollama native API + OpenAI-compatible servers such as
+# llama.cpp llama-server, LM Studio, vLLM). Standard library only.
+# ---------------------------------------------------------------------------
+
+import urllib.error
+import uuid
+
+
+class LLMBackendError(RuntimeError):
+    """Raised when a real LLM HTTP backend fails or returns an unusable response."""
+
+
+def _post_json(url: str, body: dict[str, Any], headers: dict[str, str], timeout: float) -> dict[str, Any]:
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        detail = ""
+        try:
+            detail = exc.read().decode("utf-8", "replace")[:300]
+        except Exception:  # pragma: no cover - best effort
+            pass
+        raise LLMBackendError(f"LLM HTTP {exc.code} from {url}: {detail}") from exc
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise LLMBackendError(f"LLM request to {url} failed: {exc}") from exc
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise LLMBackendError(f"LLM response from {url} was not valid JSON") from exc
+    if not isinstance(parsed, dict):
+        raise LLMBackendError(f"LLM response from {url} was not a JSON object")
+    return parsed
+
+
+def flatten_messages(system_instructions: str, messages: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Convert ClauseCheck's Sentry-style message parts into flat chat messages."""
+    out: list[dict[str, str]] = [{"role": "system", "content": system_instructions}]
+    for m in messages:
+        parts = m.get("parts") or []
+        if parts:
+            text = "\n".join(str(p.get("content", "")) for p in parts if isinstance(p, dict))
+        else:
+            text = str(m.get("content", ""))
+        role = m.get("role", "user")
+        if role == "tool":
+            role = "user"
+            text = f"[tool result]\n{text}"
+        out.append({"role": role, "content": text})
+    return out
+
+
+class OllamaBackend:
+    """Real local LLM via the native Ollama HTTP API (POST /api/chat).
+
+    Token counts come straight from the provider's prompt_eval_count / eval_count.
+    llama.cpp's llama-server implements the same endpoint and fields.
+    """
+
+    is_real = True
+
+    def __init__(
+        self,
+        model: str | None = None,
+        base_url: str | None = None,
+        *,
+        timeout: float = 600.0,
+        max_tokens: int = 256,
+        temperature: float = 0.0,
+        seed: int = 42,
+    ) -> None:
+        self.model = model or os.getenv("CLAUSECHECK_MODEL", "qwen2.5:3b")
+        self.base_url = (
+            base_url or os.getenv("OLLAMA_BASE_URL") or os.getenv("OLLAMA_HOST") or "http://127.0.0.1:11434"
+        ).rstrip("/")
+        self.provider = "ollama"
+        self.system = "ollama"
+        self.timeout = timeout
+        self.max_tokens = max_tokens
+        self.temperature = temperature
+        self.seed = seed
+
+    def complete(
+        self,
+        *,
+        system_instructions: str,
+        messages: list[dict[str, Any]],
+        planned_content: str = "",
+        planned_tool_calls: list[dict[str, Any]] | None = None,
+        enable_prompt_cache: bool = False,
+        simulated_latency_ms: float = 0.0,
+        max_tokens: int | None = None,
+        json_mode: bool = False,
+    ) -> LLMResponse:
+        del planned_content, planned_tool_calls, enable_prompt_cache, simulated_latency_ms
+        body: dict[str, Any] = {
+            "model": self.model,
+            "messages": flatten_messages(system_instructions, messages),
+            "stream": False,
+            "options": {
+                "temperature": self.temperature,
+                "seed": self.seed,
+                "num_predict": int(max_tokens or self.max_tokens),
+            },
+        }
+        if json_mode:
+            body["format"] = "json"
+        t0 = time.perf_counter()
+        data = _post_json(f"{self.base_url}/api/chat", body, {}, self.timeout)
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        if "prompt_eval_count" not in data or "eval_count" not in data:
+            raise LLMBackendError("Ollama response missing provider token counts (prompt_eval_count/eval_count)")
+        msg = data.get("message") or {}
+        return LLMResponse(
+            content=str(msg.get("content") or ""),
+            model=str(data.get("model") or self.model),
+            response_id=f"ollama_{data.get('created_at') or uuid.uuid4().hex[:12]}",
+            finish_reason=str(data.get("done_reason") or "stop"),
+            input_tokens=int(data["prompt_eval_count"]),
+            output_tokens=int(data["eval_count"]),
+            cached_input_tokens=0,
+            tool_calls=msg.get("tool_calls"),
+            latency_ms=latency_ms,
+            request_model=self.model,
+            system="ollama",
+            provider_timing={
+                k: data[k]
+                for k in ("total_duration", "load_duration", "prompt_eval_duration", "eval_duration")
+                if k in data
+            },
+        )
+
+
+class RealOpenAICompatBackend:
+    """Real LLM via an OpenAI-compatible /chat/completions endpoint (llama.cpp, Ollama /v1, LM Studio...)."""
+
+    is_real = True
+
+    def __init__(
+        self,
+        model: str | None = None,
+        base_url: str | None = None,
+        api_key: str | None = None,
+        *,
+        timeout: float = 600.0,
+        max_tokens: int = 256,
+        temperature: float = 0.0,
+        seed: int = 42,
+    ) -> None:
+        self.model = model or os.getenv("CLAUSECHECK_MODEL", "qwen2.5:3b")
+        base = (
+            base_url or os.getenv("OPENAI_BASE_URL") or os.getenv("OLLAMA_BASE_URL") or "http://127.0.0.1:11434/v1"
+        ).rstrip("/")
+        if not base.endswith("/v1"):
+            base = base + "/v1"
+        self.base_url = base
+        self.api_key = api_key if api_key is not None else os.getenv("OPENAI_API_KEY", "")
+        self.provider = "openai_compat"
+        self.system = "openai_compat"
+        self.timeout = timeout
+        self.max_tokens = max_tokens
+        self.temperature = temperature
+        self.seed = seed
+
+    def complete(
+        self,
+        *,
+        system_instructions: str,
+        messages: list[dict[str, Any]],
+        planned_content: str = "",
+        planned_tool_calls: list[dict[str, Any]] | None = None,
+        enable_prompt_cache: bool = False,
+        simulated_latency_ms: float = 0.0,
+        max_tokens: int | None = None,
+        json_mode: bool = False,
+    ) -> LLMResponse:
+        del planned_content, planned_tool_calls, enable_prompt_cache, simulated_latency_ms
+        body: dict[str, Any] = {
+            "model": self.model,
+            "messages": flatten_messages(system_instructions, messages),
+            "temperature": self.temperature,
+            "seed": self.seed,
+            "max_tokens": int(max_tokens or self.max_tokens),
+        }
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
+        t0 = time.perf_counter()
+        data = _post_json(f"{self.base_url}/chat/completions", body, headers, self.timeout)
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        try:
+            choice = data["choices"][0]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise LLMBackendError("OpenAI-compatible response missing choices[0]") from exc
+        usage = data.get("usage") or {}
+        if "prompt_tokens" not in usage or "completion_tokens" not in usage:
+            raise LLMBackendError("OpenAI-compatible response missing usage token counts")
+        details = usage.get("prompt_tokens_details") or {}
+        return LLMResponse(
+            content=str((choice.get("message") or {}).get("content") or ""),
+            model=str(data.get("model") or self.model),
+            response_id=str(data.get("id") or "chatcmpl_live"),
+            finish_reason=str(choice.get("finish_reason") or "stop"),
+            input_tokens=int(usage["prompt_tokens"]),
+            output_tokens=int(usage["completion_tokens"]),
+            cached_input_tokens=int(details.get("cached_tokens") or 0),
+            latency_ms=latency_ms,
+            request_model=self.model,
+            system="openai_compat",
+            provider_timing=dict(data.get("timings") or {}),
+        )
+
+
+def make_backend(
+    provider: str | None = None,
+    model: str | None = None,
+    *,
+    base_url: str | None = None,
+    fast: bool = False,
+) -> Any:
+    """Build an LLM backend. scripted (default) keeps CI deterministic and offline."""
+    kind = (provider or os.getenv("CLAUSECHECK_PROVIDER") or "scripted").strip().lower()
+    if kind in ("scripted", "deterministic", "local"):
+        return DeterministicBackend(model=model or os.getenv("CLAUSECHECK_MODEL", "gpt-4o-mini"), fast=fast)
+    if kind == "ollama":
+        return OllamaBackend(model=model, base_url=base_url)
+    if kind in ("openai-compat", "openai_compat", "openai_compatible"):
+        return RealOpenAICompatBackend(model=model, base_url=base_url)
+    raise ValueError(f"Unknown provider '{provider}'. Use scripted, ollama, or openai-compat.")
+
+
+def is_real_backend(backend: Any) -> bool:
+    return bool(getattr(backend, "is_real", False))

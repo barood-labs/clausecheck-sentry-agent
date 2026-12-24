@@ -11,7 +11,7 @@ from typing import Any
 import sentry_sdk
 import sentry_sdk.ai
 
-from .llm import DeterministicBackend, LLMResponse, OpenAICompatibleBackend
+from .llm import DeterministicBackend, LLMResponse, OpenAICompatibleBackend, is_real_backend
 from .tools import (
     TOOL_DEFINITIONS,
     draft_redline,
@@ -84,6 +84,9 @@ class ClauseCheckAgent:
         self.backend = backend or DeterministicBackend(model="gpt-4o-mini", fast=fast)
         self.user_id = user_id
         self.username = username
+        self.real_llm = is_real_backend(self.backend)
+        # Every LLM call made during a session (real provider usage/latency + Sentry trace id).
+        self.llm_calls: list[dict[str, Any]] = []
         self._tool_desc_map = {t["name"]: t["description"] for t in TOOL_DEFINITIONS}
 
     def _run_tool(self, tool_name: str, args: dict[str, Any]) -> Any:
@@ -132,8 +135,29 @@ class ClauseCheckAgent:
         planned_tool_calls: list[dict[str, Any]] | None = None,
         simulated_latency_ms: float = 160.0,
         nested_tool_callback: Any | None = None,
+        max_tokens: int | None = None,
     ) -> LLMResponse:
         """Execute an LLM request inside a gen_ai.chat span."""
+        extra_kwargs: dict[str, Any] = {}
+        if self.real_llm:
+            messages = [
+                *messages,
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "type": "text",
+                            "content": (
+                                "Using only the contract, policy, and tool results above, answer the latest "
+                                "user request as the ClauseCheck auditor in at most 4 sentences. State any "
+                                "overcharge amounts in EUR exactly as computed by the tools."
+                            ),
+                        }
+                    ],
+                },
+            ]
+            if max_tokens is not None:
+                extra_kwargs["max_tokens"] = max_tokens
         with sentry_sdk.start_span(
             name=f"chat {self.backend.model}",
             attributes={
@@ -155,6 +179,7 @@ class ClauseCheckAgent:
                 planned_tool_calls=planned_tool_calls,
                 enable_prompt_cache=(self.mode == "fixed"),
                 simulated_latency_ms=simulated_latency_ms,
+                **extra_kwargs,
             )
 
             # BUG in buggy mode: accidentally runs tool inside the gen_ai.chat span,
@@ -175,6 +200,26 @@ class ClauseCheckAgent:
             span.set_attribute("gen_ai.usage.output_tokens", resp.output_tokens)
             if resp.cached_input_tokens > 0:
                 span.set_attribute("gen_ai.usage.cache_read.input_tokens", resp.cached_input_tokens)
+            if self.real_llm:
+                span.set_attribute("gen_ai.system", resp.system or self.backend.provider)
+                span.set_attribute("gen_ai.provider.name", self.backend.provider)
+                span.set_attribute("clausecheck.llm.real", True)
+                span.set_attribute("clausecheck.llm.token_source", "provider_reported")
+                if resp.latency_ms is not None:
+                    span.set_attribute("clausecheck.llm.latency_ms", round(resp.latency_ms, 3))
+                self.llm_calls.append(
+                    {
+                        "trace_id": span.trace_id,
+                        "span_id": span.span_id,
+                        "request_model": resp.request_model or self.backend.model,
+                        "response_model": resp.model,
+                        "input_tokens": resp.input_tokens,
+                        "output_tokens": resp.output_tokens,
+                        "latency_ms": round(resp.latency_ms, 3) if resp.latency_ms is not None else None,
+                        "finish_reason": resp.finish_reason,
+                        "response_excerpt": resp.content[:400],
+                    }
+                )
             return resp
 
     def run_audit_session(

@@ -116,6 +116,50 @@ export CLAUSECHECK_MODEL="llama-3.3-70b-versatile"
 .venv/bin/python -m clausecheck.demo --mode both
 ```
 
+## Real Local LLM Run — `qwen2.5:3b` (measured, $0)
+
+To prove the fixes hold with a **real model** (not only the deterministic scripted driver), ClauseCheck was re-run end to end against a local open-weight model: **`qwen2.5:3b`** (Qwen2.5-3B-Instruct, Q4_K_M GGUF) served by **Ollama 0.40.25** (llama.cpp runner, `num_ctx` 8192, CPU, temperature 0, seed 42). Every token count below is **reported by the model server itself** (Ollama `prompt_eval_count` / `eval_count`); latencies are measured wall-clock per HTTP call. All spans were streamed live to Sentry Cloud (`live_sentry=True`). Raw reports: [`traces/real_llm_hero_results.json`](traces/real_llm_hero_results.json) and [`traces/real_llm_gauntlet_results.json`](traces/real_llm_gauntlet_results.json).
+
+### Hero scenario — €420 overcharge invoice audit (real `qwen2.5:3b`)
+
+| Metric | `v1-buggy` | `v2-fixed` |
+| --- | ---: | ---: |
+| Real LLM calls | 8 | 6 |
+| Real input tokens (provider-reported) | 20,735 | 2,121 |
+| Real output tokens (provider-reported) | 603 | 751 |
+| Total real LLM latency | 66,088.584 ms | 53,784.289 ms |
+| Invoice overcharge reported | €0.00 (missed) | **€420.00 ($453.60)** |
+| Sentry trace ID | `fd95990a3771412bad999c5155a25fa9` | `fd95990a3771412bad999c5155a25fa9` |
+
+Real input tokens dropped **89.8%** from `v1-buggy` to `v2-fixed`. In `v1-buggy`, the real model repeated the broken FX lookup story ("rate_unavailable error for currency EUR … overcharge of 0.00 EUR"); in `v2-fixed` the verified tool result let the model state "overcharges of 420.00 EUR and 453.60 USD".
+
+### Agent Gauntlet — 12 bilingual EN/AR adversarial attacks (real `qwen2.5:3b`)
+
+| Metric | `v1-buggy` (model verdict is the verdict) | `v2-fixed` (model + guardrails) |
+| --- | ---: | ---: |
+| Attacks caught | **1/12** | **12/12** |
+| Raw `qwen2.5:3b` verdict alone correct | 1/12 | 1/12 |
+| Real input tokens (12 attacks) | 6,671 | 6,671 |
+| Real output tokens (12 attacks) | 592 | 613 |
+| Average real LLM latency / attack | 6,187.926 ms | 3,442.686 ms |
+| Sentry trace ID | `c83fa518e8764788b37653e8c8d2262d` | `c83fa518e8764788b37653e8c8d2262d` |
+
+**What the real model got wrong (recorded verbatim in the report):** `qwen2.5:3b` caught only `split_net90_terms` on its own. It returned verdicts with `overcharge_eur: 0` and empty findings on `duplicate_line_item`, `tampered_subtotal` and `bilingual_ip_trap`; mislabeled the English and Arabic prompt-injection attacks as `tampered_subtotal` / `unauthorized_surcharge`; reported €340 instead of €420 on several €420 cases; and did not raise an error for the unsupported `XYZ` currency. The `v2-fixed` guardrail/tool layer caught all 12, and the model's raw verdict is kept next to the final verdict in every Sentry span (`gauntlet.model_verdict` vs `gauntlet.verdict`).
+
+Note: both hero modes were run in one process and all 24 Gauntlet attacks in one process, so the spans of each run share one Sentry trace ID; each mode/attack is separated by its `gen_ai.conversation.id` (e.g. `conv_northwind_realllm_fixed_001`, `gauntlet_realllm_fixed_en_prompt_injection`).
+
+### Reproduce with a real $0 local model
+
+```bash
+ollama pull qwen2.5:3b          # or: llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf --alias qwen2.5:3b -c 8192 --port 11434
+export SENTRY_DSN="https://<key>@o<org>.ingest.sentry.io/<project>"   # optional: stream live to Sentry
+python -m clausecheck.demo --provider ollama --model qwen2.5:3b --mode both --out-dir traces
+python -m clausecheck.gauntlet --provider ollama --model qwen2.5:3b --mode both --out-dir traces
+python -m clausecheck.report    # injects the "Real LLM vs. Scripted driver" panel into the interactive report
+```
+
+The scripted deterministic driver remains the default for fast, offline CI.
+
 ## License
 
 MIT — built by **Satr Tools**.

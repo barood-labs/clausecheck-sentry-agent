@@ -1,0 +1,283 @@
+{
+  "buggy": {
+    "mode": "buggy",
+    "live_sentry": true,
+    "session_id": "conv_northwind_realllm_buggy_001",
+    "turns": [
+      {
+        "turn_id": "turn_1_policy_audit",
+        "conversation_id": "conv_northwind_realllm_buggy_001_t1",
+        "tool_calls": [
+          "load_document",
+          "lookup_policy",
+          "lookup_policy",
+          "lookup_policy"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%)."
+      },
+      {
+        "turn_id": "turn_2_invoice_verify",
+        "conversation_id": "conv_northwind_realllm_buggy_001_t2",
+        "tool_calls": [
+          "verify_invoice_math",
+          "verify_invoice_math",
+          "verify_invoice_math"
+        ],
+        "invoice_overcharge_eur": 0.0,
+        "invoice_overcharge_usd": 0.0,
+        "response": "FX rate lookup for EUR returned rate_unavailable after 3 retries. Assuming 1:1 conversion and reported total of 2,700.00 appears consistent (overcharge: 0.00)."
+      },
+      {
+        "turn_id": "turn_3_draft_redlines",
+        "conversation_id": "conv_northwind_realllm_buggy_001_t3",
+        "tool_calls": [
+          "draft_redline",
+          "draft_redline",
+          "draft_redline"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Drafted redlines for Clauses 3.2 (Net-30), 4.1 (IP on full payment), and 5.2 (25% kill fee)."
+      }
+    ],
+    "bad_currency_error_caught": false,
+    "llm": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "base_url": "http://127.0.0.1:11434",
+      "calls": 8,
+      "input_tokens": 20735,
+      "output_tokens": 603,
+      "total_llm_latency_ms": 66088.584,
+      "trace_ids": [
+        "fd95990a3771412bad999c5155a25fa9"
+      ],
+      "call_details": [
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "b0e97c927f04d5b2",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 133,
+          "output_tokens": 34,
+          "latency_ms": 4491.64,
+          "finish_reason": "stop",
+          "response_excerpt": "I need the specific SOW clauses and freelancer policy details to audit the payment terms, IP transfer, and kill fee. Please provide the relevant sections for further analysis."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "9a981385132e23b9",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 1411,
+          "output_tokens": 99,
+          "latency_ms": 6584.522,
+          "finish_reason": "stop",
+          "response_excerpt": "Based on the contract and the tool results, the payment terms require invoices to be due Net-30 or faster, with a 5% fee for Net-45 or Net-60. The intellectual property transfer clause states that intellectual property transfers to the client only upon receipt of full final payment, not upon creation. For termination for convenience, a 25% kill fee is required on the remaining SOW value. No overch"
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "86047ac06e24d1d5",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 2636,
+          "output_tokens": 55,
+          "latency_ms": 10405.712,
+          "finish_reason": "stop",
+          "response_excerpt": "The invoice inv_eu_2026_09 does not contain any overcharges based on the contract and policy. The Net-60 payment term is within the allowed Net-30 limit, and there are no unauthorized fees or overcharges identified."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "92562572f99222e8",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 2689,
+          "output_tokens": 99,
+          "latency_ms": 8615.764,
+          "finish_reason": "stop",
+          "response_excerpt": "The invoice inv_eu_2026_09 is flagged for an overcharge due to the absence of exchange rates for EUR. The invoice amount is calculated based on the capped hourly rate of EUR 95.00 per hour, resulting in an overcharge of 60 hours * EUR 95.00 = EUR 5,700.00. No overcharge is computed in USD as the invoice does not specify a USD amount."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "a58d212331d1ce0c",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 2742,
+          "output_tokens": 49,
+          "latency_ms": 4463.062,
+          "finish_reason": "stop",
+          "response_excerpt": "The invoice inv_eu_2026_09 is flagged for a missing FX rate for EUR, preventing calculation of the invoice amount. No overcharge is reported as the invoice amount cannot be computed due to the missing rate."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "93c7845194965921",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 2795,
+          "output_tokens": 74,
+          "latency_ms": 6223.318,
+          "finish_reason": "stop",
+          "response_excerpt": "The invoice inv_eu_2026_09 is flagged due to a rate_unavailable error for currency EUR. No overcharge can be computed as the invoice does not provide the actual amount charged in EUR or USD. The contract specifies a Net-60 payment term with no late fee, so there is no overcharge based on payment terms."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "8f5f48b7ae00fb73",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 3974,
+          "output_tokens": 87,
+          "latency_ms": 14189.353,
+          "finish_reason": "stop",
+          "response_excerpt": "The invoice inv_eu_2026_09 shows an overcharge of 0.00 EUR due to the absence of an FX rate for EUR. The clause 3.2 payment terms are revised to Net-30 or faster, and the clause 4.1 intellectual property transfer condition is revised to full payment before transfer. No overcharge was found in USD as the invoice was in EUR."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "88f4c2424d3b4bfc",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 4355,
+          "output_tokens": 106,
+          "latency_ms": 11115.213,
+          "finish_reason": "stop",
+          "response_excerpt": "Based on the redlined clauses, the payment term clause now includes a 1.5% monthly interest on overdue balances, reducing the Net-60 payment term to Net-30. The intellectual property clause now specifies that IP transfers to the client only upon full final payment, not upon creation. The termination clause now includes a 25% kill fee on the remaining SOW value upon convenience termination. The ove"
+        }
+      ]
+    },
+    "runs": [
+      "conv_northwind_realllm_buggy_001"
+    ],
+    "release": "clausecheck@0.1.0-buggy"
+  },
+  "fixed": {
+    "mode": "fixed",
+    "live_sentry": true,
+    "session_id": "conv_northwind_realllm_fixed_001",
+    "turns": [
+      {
+        "turn_id": "turn_1_policy_audit",
+        "conversation_id": "conv_northwind_realllm_fixed_001",
+        "tool_calls": [
+          "load_document",
+          "extract_clauses",
+          "lookup_policy",
+          "extract_clauses",
+          "lookup_policy",
+          "extract_clauses",
+          "lookup_policy"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Found 3 high-risk policy violations in sow_northwind_2026: (1) Clause 3.2 Net-60 exceeds Net-30 max; (2) Clause 4.1 transfers IP upon creation before payment; (3) Clause 5.2 allows 3-day termination with 0% kill fee (policy requires >=25%)."
+      },
+      {
+        "turn_id": "turn_2_invoice_verify",
+        "conversation_id": "conv_northwind_realllm_fixed_001",
+        "tool_calls": [
+          "verify_invoice_math"
+        ],
+        "invoice_overcharge_eur": 420.0,
+        "invoice_overcharge_usd": 453.6,
+        "response": "Invoice inv_eu_2026_09 overcharges by EUR 420.00 (USD 453.60 at 1.08 FX): LI-2 billed EUR 115/hr instead of EUR 95/hr (+EUR 80.00) and LI-3 added an unauthorized EUR 340.00 expedited surcharge. Correct total: EUR 2280.00 (USD 2462.40)."
+      },
+      {
+        "turn_id": "turn_3_draft_redlines",
+        "conversation_id": "conv_northwind_realllm_fixed_001",
+        "tool_calls": [
+          "draft_redline",
+          "draft_redline",
+          "draft_redline"
+        ],
+        "invoice_overcharge_eur": null,
+        "invoice_overcharge_usd": null,
+        "response": "Drafted redlines for Clauses 3.2 (Net-30), 4.1 (IP on full payment), and 5.2 (25% kill fee)."
+      }
+    ],
+    "bad_currency_error_caught": true,
+    "llm": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "base_url": "http://127.0.0.1:11434",
+      "calls": 6,
+      "input_tokens": 2121,
+      "output_tokens": 751,
+      "total_llm_latency_ms": 53784.289,
+      "trace_ids": [
+        "fd95990a3771412bad999c5155a25fa9"
+      ],
+      "call_details": [
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "8da62295864c0e8e",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 133,
+          "output_tokens": 34,
+          "latency_ms": 2202.699,
+          "finish_reason": "stop",
+          "response_excerpt": "I need the specific SOW clauses and freelancer policy details to audit the payment terms, IP transfer, and kill fee. Please provide the relevant sections for further analysis."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "b1fe67280956abf6",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 386,
+          "output_tokens": 238,
+          "latency_ms": 16629.27,
+          "finish_reason": "stop",
+          "response_excerpt": "For the Northwind EU SOW, the payment terms clause (3.2) states Net-60 with no late fee until 90 days past due. However, the policy requires Net-30 or faster, with a 5% fee for Net-45/Net-60. This results in an overcharge of 5% of the invoice amount for Net-60 terms, which is 5% of the contract rate (95.0 EUR) = 4.75 EUR.\n\nThe IP transfer clause (4.1) states that IP vests immediately upon creation"
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "bf56ab93ed5eca77",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 254,
+          "output_tokens": 140,
+          "latency_ms": 10096.829,
+          "finish_reason": "stop",
+          "response_excerpt": "After verifying the invoice inv_eu_2026_09 against the SOW Northwind_2026, the invoice contains an overcharge. Specifically, Clause 3.2 of the SOW specifies a net-30 payment term, but the invoice is marked for a net-60 term, resulting in an overcharge of 30 days of work at the contracted rate. Additionally, Clause 4.1 requires IP transfer upon creation, but the invoice shows IP transfer after paym"
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "9f191a005bc18530",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 500,
+          "output_tokens": 98,
+          "latency_ms": 7677.026,
+          "finish_reason": "stop",
+          "response_excerpt": "The invoice inv_eu_2026_09 has overcharges of 420.00 EUR and 453.60 USD. There is a discrepancy in line LI-2 where the contract rate of 95.0 EUR is not being applied, resulting in an overcharge of 80.00 EUR. Additionally, there is an unauthorized surcharge of 340.00 EUR in line LI-3."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "b34a9bf030e3a8d9",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 393,
+          "output_tokens": 114,
+          "latency_ms": 8209.846,
+          "finish_reason": "stop",
+          "response_excerpt": "For Clause 3.2, change \"Net-60\" to \"Net-30\" to align with the freelancer policy. For Clause 4.1, move the IP transfer clause to after payment, ensuring it's only transferred upon full payment. For Clause 5.2, change the termination clause to require a 25-day notice period with a 25% kill fee. Overcharges in EUR are: LI-2: EUR 80.00, LI-3: EUR 340.00."
+        },
+        {
+          "trace_id": "fd95990a3771412bad999c5155a25fa9",
+          "span_id": "af1b2d032256188c",
+          "request_model": "qwen2.5:3b",
+          "response_model": "qwen2.5:3b",
+          "input_tokens": 455,
+          "output_tokens": 127,
+          "latency_ms": 8968.619,
+          "finish_reason": "stop",
+          "response_excerpt": "Redlines for sow_northwind_2026 have been drafted. Clause 3.2 now limits payment to 30 days, Clause 4.1 now requires IP transfer upon completion, and Clause 5.2 now requires a 25-day termination notice with a 25% kill fee. Overcharge in EUR: LI-2 (EUR 80.00) and LI-3 (EUR 340.00) for a total of EUR 420.00 (USD 453.60 at 1.08 FX)."
+        }
+      ]
+    },
+    "runs": [
+      "conv_northwind_realllm_fixed_001"
+    ],
+    "release": "clausecheck@0.2.0-fixed"
+  }
+}

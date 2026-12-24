@@ -8,6 +8,7 @@ from typing import Any
 
 from .gauntlet import run_gauntlet
 from .tracing import summarize_recorded_spans
+from .real_llm_panel import inject_real_llm_panel
 
 GITHUB_REPO_URL = "https://github.com/barood-labs/clausecheck-sentry-agent"
 DEV_POST_URL = (
@@ -105,6 +106,8 @@ def build_report(
         .replace("__FIXED_ERR_SPANS__", str(fm["tool_error_spans"]))
         .replace("__TRACE_DATA_JSON__", _safe_json_for_script(payload))
     )
+
+    doc = inject_real_llm_panel(doc, traces_dir)
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(doc, encoding="utf-8")

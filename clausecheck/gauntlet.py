@@ -794,7 +794,41 @@ def main() -> None:
         default="tests/test_gauntlet_regressions.py",
         help="Target path for auto-generated regression tests.",
     )
+    parser.add_argument(
+        "--provider",
+        choices=["scripted", "ollama", "openai-compat"],
+        default="scripted",
+        help="scripted (default, deterministic CI driver) or a real local LLM via ollama / openai-compat.",
+    )
+    parser.add_argument("--model", default=None, help="Real LLM model name, e.g. qwen2.5:3b.")
+    parser.add_argument("--base-url", default=None, help="Real LLM server base URL.")
+    parser.add_argument(
+        "--runtime-note",
+        default=None,
+        help="Free-text note describing the local runtime, stored in the real-LLM report.",
+    )
     args = parser.parse_args()
+
+    if args.provider != "scripted":
+        from .gauntlet_real import run_real_gauntlet
+        from .llm import make_backend
+
+        backend = make_backend(args.provider, args.model, base_url=args.base_url)
+        print(f"\n=== Agent Gauntlet REAL LLM run: provider={backend.provider} model={backend.model} ===")
+        real = run_real_gauntlet(
+            backend,
+            mode=args.mode,
+            out_dir=Path(args.out_dir),
+            runtime_note=args.runtime_note,
+        )
+        for m, summary in real["modes"].items():
+            print(
+                f"  [{m.upper():5s}] score={summary['score']} model_alone={summary['model_alone_score']} "
+                f"input_tokens={summary['input_tokens']} output_tokens={summary['output_tokens']} "
+                f"avg_latency_ms={summary['avg_latency_ms']} live_sentry={summary['live_sentry']}"
+            )
+        print(f"  Wrote {Path(args.out_dir) / 'real_llm_gauntlet_results.json'}")
+        return
 
     payload = run_gauntlet(
         mode=args.mode,
