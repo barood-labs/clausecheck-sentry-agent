@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-label="ClauseCheck Before vs After Sentry Agent Tracing Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0a18" />
+      <stop offset="100%" stop-color="#151229" />
+    </linearGradient>
+    <linearGradient id="sentryGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c6df0" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+
+  <rect width="980" height="540" rx="18" fill="url(#bgGrad)" stroke="#2c264a" stroke-width="2" />
+
+  <text x="36" y="44" fill="#eef0ff" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="750">ClauseCheck — Sentry 3.x Agent Tracing: Before vs. After</text>
+  <text x="36" y="68" fill="#9b96bd" font-family="system-ui,-apple-system,sans-serif" font-size="13">Northwind EU SOW &amp; Invoice inv_eu_2026_09 · Real Sentry v2 GenAI Span Envelopes · Satr Tools</text>
+  <rect x="742" y="24" width="202" height="30" rx="15" fill="rgba(124,109,240,0.18)" stroke="#7c6df0" stroke-width="1.2" />
+  <text x="843" y="44" text-anchor="middle" fill="#d6d0ff" font-family="ui-monospace,monospace" font-size="12" font-weight="700">-92.8% Tokens · €420 Caught</text>
+
+  <rect x="30" y="92" width="445" height="328" rx="14" fill="#1a1630" stroke="#fb7185" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="30" y="92" width="445" height="40" rx="14" fill="rgba(251,113,133,0.14)" />
+  <text x="48" y="117" fill="#fb7185" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="750">● BEFORE: clausecheck-v1-buggy</text>
+  <text x="458" y="117" text-anchor="end" fill="#fda4af" font-family="ui-monospace,monospace" font-size="11.5">24,195 in-tok · 0 errors logged</text>
+
+  <rect x="48" y="148" width="409" height="58" rx="9" fill="#120f24" stroke="#3c2642" />
+  <text x="62" y="169" fill="#fda4af" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">1. Fragmented Conversations (3 broken threads)</text>
+  <text x="62" y="191" fill="#c7c2e6" font-family="ui-monospace,monospace" font-size="11">_t1 (Turn 1)   |   _t2 (Turn 2)   |   _t3 (Turn 3)</text>
+
+  <rect x="48" y="218" width="409" height="84" rx="9" fill="#120f24" stroke="#3c2642" />
+  <text x="62" y="239" fill="#fda4af" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">2. Context Bloat + Nested Tool Under Chat</text>
+  <rect x="62" y="248" width="380" height="44" rx="6" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-opacity="0.5" />
+  <text x="72" y="265" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10.5">gen_ai.chat (Full ~2.4K-tok SOW re-injected every turn)</text>
+  <rect x="86" y="271" width="340" height="16" rx="4" fill="rgba(251,113,133,0.22)" />
+  <text x="94" y="283" fill="#fda4af" font-family="ui-monospace,monospace" font-size="10">└ execute_tool load_document (NESTED → inflated LLM latency)</text>
+
+  <rect x="48" y="314" width="409" height="90" rx="9" fill="#120f24" stroke="#fbbf24" stroke-opacity="0.55" />
+  <text x="62" y="335" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">3. Silent Broken Tool Loop (status="ok")</text>
+  <text x="62" y="356" fill="#fde68a" font-family="ui-monospace,monospace" font-size="10.5">EUR vs. {"eur": 1.08} → soft dict {"ok": False} × 3 retries</text>
+  <text x="62" y="376" fill="#fb7185" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Result: 1:1 fallback → Missed €420.00 ($453.60) overcharge</text>
+  <text x="62" y="394" fill="#9b96bd" font-family="ui-monospace,monospace" font-size="10.5">Sentry error spans: 0  ·  Cache hits: 0</text>
+
+  <rect x="505" y="92" width="445" height="328" rx="14" fill="#1a1630" stroke="#34d399" stroke-opacity="0.6" stroke-width="1.5" />
+  <rect x="505" y="92" width="445" height="40" rx="14" fill="rgba(52,211,153,0.14)" />
+  <text x="523" y="117" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="750">● AFTER: clausecheck-v2-fixed</text>
+  <text x="933" y="117" text-anchor="end" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5">1,746 in-tok (-92.8%) · 255 cached</text>
+
+  <rect x="523" y="148" width="409" height="58" rx="9" fill="#120f24" stroke="#22453b" />
+  <text x="537" y="169" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">1. Unified Session Conversation ID</text>
+  <text x="537" y="191" fill="#c7c2e6" font-family="ui-monospace,monospace" font-size="11">conv_northwind_fixed_001 (Turn 1 → Turn 2 → Turn 3)</text>
+
+  <rect x="523" y="218" width="409" height="84" rx="9" fill="#120f24" stroke="#22453b" />
+  <text x="537" y="239" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">2. Compact Clause Index + Clean Sibling Spans</text>
+  <rect x="537" y="248" width="182" height="40" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-opacity="0.6" />
+  <text x="547" y="266" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10.5">gen_ai.chat</text>
+  <text x="547" y="281" fill="#9b96bd" font-family="ui-monospace,monospace" font-size="9.5">Prompt cache enabled</text>
+  <rect x="731" y="248" width="186" height="40" rx="6" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-opacity="0.6" />
+  <text x="741" y="266" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="10.5">gen_ai.execute_tool</text>
+  <text x="741" y="281" fill="#9b96bd" font-family="ui-monospace,monospace" font-size="9.5">Sibling under invoke_agent</text>
+
+  <rect x="523" y="314" width="409" height="90" rx="9" fill="#120f24" stroke="#34d399" stroke-opacity="0.55" />
+  <text x="537" y="335" fill="#34d399" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">3. Normalized FX + Explicit Guardrail Span</text>
+  <text x="537" y="356" fill="#d8dcff" font-family="ui-monospace,monospace" font-size="10.5">currency.strip().upper() → EUR @ 1.08 FX (1 tool call)</text>
+  <text x="537" y="376" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Result: Caught €420.00 ($453.60) overcharge (LI-2 + LI-3)</text>
+  <text x="537" y="394" fill="#fda4af" font-family="ui-monospace,monospace" font-size="10.5">Bad currency XYZ → status="error" (CurrencyRateLookupError)</text>
+
+  <rect x="30" y="440" width="920" height="74" rx="12" fill="#141126" stroke="url(#sentryGrad)" stroke-width="1.5" />
+  <text x="50" y="466" fill="#eef0ff" font-family="system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="750">Sentry 3.x Agent Tracing Telemetry (21 Live Runs Verified)</text>
+  <text x="50" y="492" fill="#9b96bd" font-family="ui-monospace,monospace" font-size="11.5">AI Agents Dashboard: 72K → 5.9K tokens (-91.8%)  ·  AI Spans: 0 nested tools  ·  Conversations: 1 unified thread</text>
+</svg>

@@ -67,11 +67,15 @@
       "output_tokens": 250,
       "total_tokens": 24445,
       "estimated_cost_usd": 0.003779,
-      "chat_latency_ms": 2363.78,
-      "tool_latency_ms": 842.14,
-      "agent_latency_ms": 3150.01
+      "chat_latency_ms": 2369.46,
+      "tool_latency_ms": 849.83,
+      "agent_latency_ms": 3164.08
     },
-    "trace_file": "traces/buggy_trace.json"
+    "trace_file": "traces/buggy_trace.json",
+    "runs": [
+      "conv_northwind_buggy_001"
+    ],
+    "release": "clausecheck@0.1.0-buggy"
   },
   "fixed": {
     "mode": "fixed",
@@ -142,10 +146,14 @@
       "output_tokens": 227,
       "total_tokens": 1973,
       "estimated_cost_usd": 0.000379,
-      "chat_latency_ms": 823.14,
-      "tool_latency_ms": 882.53,
-      "agent_latency_ms": 1710.29
+      "chat_latency_ms": 827.35,
+      "tool_latency_ms": 890.29,
+      "agent_latency_ms": 1724.44
     },
-    "trace_file": "traces/fixed_trace.json"
+    "trace_file": "traces/fixed_trace.json",
+    "runs": [
+      "conv_northwind_fixed_001"
+    ],
+    "release": "clausecheck@0.2.0-fixed"
   }
 }

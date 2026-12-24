@@ -1,13 +1,13 @@
 [
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "92d95b74b1115410",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "939abd0220b49ebb",
     "name": "execute_tool load_document",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.038218,
-    "end_timestamp": 1797694018.098478,
-    "parent_span_id": "91b26a8af920434c",
+    "start_timestamp": 1798130493.003305,
+    "end_timestamp": 1798130493.063614,
+    "parent_span_id": "866c1b1346e51b9d",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -26,7 +26,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -46,7 +46,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -58,11 +58,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -94,7 +94,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -108,14 +108,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "91b26a8af920434c",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "866c1b1346e51b9d",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694017.817873,
-    "end_timestamp": 1797694018.099141,
-    "parent_span_id": "b87baeeff4f6ad05",
+    "start_timestamp": 1798130492.780147,
+    "end_timestamp": 1798130493.064398,
+    "parent_span_id": "a10007c5776c57a6",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -142,7 +142,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -162,7 +162,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -194,11 +194,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -230,7 +230,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -244,14 +244,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "bb9201696b5f69e0",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "9c3057dc643b0bed",
     "name": "execute_tool lookup_policy",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.09923,
-    "end_timestamp": 1797694018.159426,
-    "parent_span_id": "b87baeeff4f6ad05",
+    "start_timestamp": 1798130493.064495,
+    "end_timestamp": 1798130493.124745,
+    "parent_span_id": "a10007c5776c57a6",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -270,7 +270,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -290,7 +290,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -302,11 +302,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -338,7 +338,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -352,14 +352,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8430de94b2148a54",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a09112fe93310d9e",
     "name": "execute_tool lookup_policy",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.159637,
-    "end_timestamp": 1797694018.21983,
-    "parent_span_id": "b87baeeff4f6ad05",
+    "start_timestamp": 1798130493.125015,
+    "end_timestamp": 1798130493.187163,
+    "parent_span_id": "a10007c5776c57a6",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -378,7 +378,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -398,7 +398,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -410,11 +410,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -446,7 +446,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -460,14 +460,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "ab0c16c086078ab3",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "9f99c83350d4c1a0",
     "name": "execute_tool lookup_policy",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.220058,
-    "end_timestamp": 1797694018.280249,
-    "parent_span_id": "b87baeeff4f6ad05",
+    "start_timestamp": 1798130493.187423,
+    "end_timestamp": 1798130493.24766,
+    "parent_span_id": "a10007c5776c57a6",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -486,7 +486,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -506,7 +506,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -518,11 +518,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -554,7 +554,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -568,14 +568,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9726326e5925f64d",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "82bb1827908cbd37",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.280508,
-    "end_timestamp": 1797694018.590815,
-    "parent_span_id": "b87baeeff4f6ad05",
+    "start_timestamp": 1798130493.247966,
+    "end_timestamp": 1798130493.558374,
+    "parent_span_id": "a10007c5776c57a6",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -602,7 +602,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -622,7 +622,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -654,11 +654,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -690,7 +690,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -704,13 +704,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "b87baeeff4f6ad05",
-    "name": "invoke_agent ClauseCheck (buggy)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a10007c5776c57a6",
+    "name": "invoke_agent clausecheck-v1-buggy",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694017.81769,
-    "end_timestamp": 1797694018.590979,
+    "start_timestamp": 1798130492.780007,
+    "end_timestamp": 1798130493.558604,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -729,7 +729,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -741,7 +741,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -754,7 +754,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -782,11 +782,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "b87baeeff4f6ad05",
+        "value": "a10007c5776c57a6",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -818,7 +818,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -832,14 +832,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8dc9e183f214683c",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b115da170574cc2d",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.59141,
-    "end_timestamp": 1797694018.851718,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130493.55919,
+    "end_timestamp": 1798130493.82181,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -866,7 +866,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -886,7 +886,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -918,11 +918,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -954,7 +954,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -968,14 +968,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "93c70be667cba414",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "95608f841bb1c7f3",
     "name": "execute_tool verify_invoice_math",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.851922,
-    "end_timestamp": 1797694018.992168,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130493.822053,
+    "end_timestamp": 1798130493.963157,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -994,7 +994,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1014,7 +1014,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1026,11 +1026,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1062,7 +1062,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1076,14 +1076,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9fbe6395bfc3fa7a",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "aea2b24f18a941a1",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694018.992542,
-    "end_timestamp": 1797694019.252927,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130493.963562,
+    "end_timestamp": 1798130494.223995,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1110,7 +1110,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1130,7 +1130,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1162,11 +1162,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1198,7 +1198,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1212,14 +1212,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "890dc2e986b19d59",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "903b9bf955305d8b",
     "name": "execute_tool verify_invoice_math",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694019.253132,
-    "end_timestamp": 1797694019.393354,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130494.224235,
+    "end_timestamp": 1798130494.367127,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1238,7 +1238,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1258,7 +1258,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1270,11 +1270,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1306,7 +1306,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1320,14 +1320,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9f9d7296128dac57",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "8a4efc6e16d0412d",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694019.393629,
-    "end_timestamp": 1797694019.653999,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130494.367462,
+    "end_timestamp": 1798130494.627901,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1354,7 +1354,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1374,7 +1374,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1406,11 +1406,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1442,7 +1442,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1456,14 +1456,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "a3a3e2d7e8cdd12f",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "9b0491274c339765",
     "name": "execute_tool verify_invoice_math",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694019.654211,
-    "end_timestamp": 1797694019.794431,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130494.628167,
+    "end_timestamp": 1798130494.768422,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1482,7 +1482,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1502,7 +1502,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1514,11 +1514,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1550,7 +1550,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1564,14 +1564,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "a5ff1cda732d63d4",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "84928789e17bed93",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694019.794774,
-    "end_timestamp": 1797694020.085135,
-    "parent_span_id": "9566d4bd1719bcd7",
+    "start_timestamp": 1798130494.76875,
+    "end_timestamp": 1798130495.059178,
+    "parent_span_id": "b9f41e7654522071",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1598,7 +1598,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1618,7 +1618,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1650,11 +1650,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1686,7 +1686,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1700,13 +1700,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9566d4bd1719bcd7",
-    "name": "invoke_agent ClauseCheck (buggy)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b9f41e7654522071",
+    "name": "invoke_agent clausecheck-v1-buggy",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694018.591244,
-    "end_timestamp": 1797694020.085296,
+    "start_timestamp": 1798130493.558944,
+    "end_timestamp": 1798130495.059371,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1725,7 +1725,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1737,7 +1737,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1750,7 +1750,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -1778,11 +1778,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "9566d4bd1719bcd7",
+        "value": "b9f41e7654522071",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1814,7 +1814,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1828,14 +1828,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "b0ee38764df7c18f",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b769ff524a5475f3",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694020.085681,
-    "end_timestamp": 1797694020.426057,
-    "parent_span_id": "8b2feadadf29c8c4",
+    "start_timestamp": 1798130495.059822,
+    "end_timestamp": 1798130495.400248,
+    "parent_span_id": "841ac2f1cc61c5b3",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1862,7 +1862,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1882,7 +1882,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1914,11 +1914,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "8b2feadadf29c8c4",
+        "value": "841ac2f1cc61c5b3",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1950,7 +1950,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -1964,14 +1964,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "a9d7d750ab9bb2c5",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "987fde44f987a1eb",
     "name": "execute_tool draft_redline",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694020.426255,
-    "end_timestamp": 1797694020.486468,
-    "parent_span_id": "8b2feadadf29c8c4",
+    "start_timestamp": 1798130495.400516,
+    "end_timestamp": 1798130495.460761,
+    "parent_span_id": "841ac2f1cc61c5b3",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1990,7 +1990,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2010,7 +2010,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2022,11 +2022,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "8b2feadadf29c8c4",
+        "value": "841ac2f1cc61c5b3",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2058,7 +2058,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -2072,14 +2072,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9341c1f1f7c3a4c4",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "bae37d556d74a1ca",
     "name": "execute_tool draft_redline",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694020.486683,
-    "end_timestamp": 1797694020.546883,
-    "parent_span_id": "8b2feadadf29c8c4",
+    "start_timestamp": 1798130495.461027,
+    "end_timestamp": 1798130495.523166,
+    "parent_span_id": "841ac2f1cc61c5b3",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2098,7 +2098,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2118,7 +2118,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2130,11 +2130,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "8b2feadadf29c8c4",
+        "value": "841ac2f1cc61c5b3",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2166,7 +2166,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -2180,14 +2180,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "bc0de9a485c0fac3",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b583abb5073bfbdd",
     "name": "execute_tool draft_redline",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694020.547092,
-    "end_timestamp": 1797694020.607289,
-    "parent_span_id": "8b2feadadf29c8c4",
+    "start_timestamp": 1798130495.523431,
+    "end_timestamp": 1798130495.583687,
+    "parent_span_id": "841ac2f1cc61c5b3",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2206,7 +2206,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2226,7 +2226,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2238,11 +2238,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "8b2feadadf29c8c4",
+        "value": "841ac2f1cc61c5b3",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2274,7 +2274,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -2288,14 +2288,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8263cf95124d607c",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a682bd53fb116943",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694020.607587,
-    "end_timestamp": 1797694020.96799,
-    "parent_span_id": "8b2feadadf29c8c4",
+    "start_timestamp": 1798130495.58404,
+    "end_timestamp": 1798130495.944498,
+    "parent_span_id": "841ac2f1cc61c5b3",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2322,7 +2322,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2342,7 +2342,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2374,11 +2374,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "8b2feadadf29c8c4",
+        "value": "841ac2f1cc61c5b3",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2410,7 +2410,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {
@@ -2424,13 +2424,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8b2feadadf29c8c4",
-    "name": "invoke_agent ClauseCheck (buggy)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "841ac2f1cc61c5b3",
+    "name": "invoke_agent clausecheck-v1-buggy",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694020.085511,
-    "end_timestamp": 1797694020.968177,
+    "start_timestamp": 1798130495.059641,
+    "end_timestamp": 1798130495.944697,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2449,7 +2449,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (buggy)",
+        "value": "clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2461,7 +2461,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2474,7 +2474,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -2502,11 +2502,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "8b2feadadf29c8c4",
+        "value": "841ac2f1cc61c5b3",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (buggy)",
+        "value": "invoke_agent clausecheck-v1-buggy",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2538,7 +2538,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.1.0-buggy",
         "type": "string"
       },
       "user.id": {

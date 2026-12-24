@@ -1,13 +1,13 @@
 [
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8d680c8b37a88635",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "952e6399a76d3d23",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694020.981598,
-    "end_timestamp": 1797694021.111837,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130495.966285,
+    "end_timestamp": 1798130496.099151,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -34,7 +34,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -54,7 +54,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -86,11 +86,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -122,7 +122,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -136,14 +136,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "b4eb259f4b175e78",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "bf91b59be9f0c8f5",
     "name": "execute_tool load_document",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.112447,
-    "end_timestamp": 1797694021.172651,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.101009,
+    "end_timestamp": 1798130496.163134,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -162,7 +162,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -182,7 +182,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -194,11 +194,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -230,7 +230,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -244,14 +244,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9e7792daaecb877c",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "992fd6a89b6020cd",
     "name": "execute_tool extract_clauses",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.172859,
-    "end_timestamp": 1797694021.233069,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.163403,
+    "end_timestamp": 1798130496.223651,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -270,7 +270,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -290,7 +290,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -302,11 +302,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -338,7 +338,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -352,14 +352,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8bd4c4e58035e84a",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "82d78c1a75a8ec06",
     "name": "execute_tool lookup_policy",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.233309,
-    "end_timestamp": 1797694021.293513,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.223904,
+    "end_timestamp": 1798130496.284151,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -378,7 +378,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -398,7 +398,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -410,11 +410,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -446,7 +446,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -460,14 +460,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "ad26338a7a1f9367",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b35e0a1d20e46447",
     "name": "execute_tool extract_clauses",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.293723,
-    "end_timestamp": 1797694021.353923,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.284417,
+    "end_timestamp": 1798130496.344676,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -486,7 +486,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -506,7 +506,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -518,11 +518,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -554,7 +554,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -568,14 +568,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "81325a392e94c097",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b621d1a63ed2c7ac",
     "name": "execute_tool lookup_policy",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.354126,
-    "end_timestamp": 1797694021.41432,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.344943,
+    "end_timestamp": 1798130496.405204,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -594,7 +594,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -614,7 +614,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -626,11 +626,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -662,7 +662,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -676,14 +676,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "94478a4ea1bf5fb8",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a17ae9ee84072e07",
     "name": "execute_tool extract_clauses",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.414529,
-    "end_timestamp": 1797694021.474692,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.405502,
+    "end_timestamp": 1798130496.467117,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -702,7 +702,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -722,7 +722,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -734,11 +734,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -770,7 +770,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -784,14 +784,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "ad6414515deaf5cf",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a0f2f74094b5cf14",
     "name": "execute_tool lookup_policy",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.474888,
-    "end_timestamp": 1797694021.535071,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.467369,
+    "end_timestamp": 1798130496.527605,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -810,7 +810,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -830,7 +830,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -842,11 +842,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -878,7 +878,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -892,14 +892,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9070f80f04ade9b1",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a1f820a53d492e7c",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.53531,
-    "end_timestamp": 1797694021.685566,
-    "parent_span_id": "a5d00a649262e6a5",
+    "start_timestamp": 1798130496.527914,
+    "end_timestamp": 1798130496.678307,
+    "parent_span_id": "bea34d23b134bce8",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -926,7 +926,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -946,7 +946,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -982,11 +982,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1018,7 +1018,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1032,13 +1032,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "a5d00a649262e6a5",
-    "name": "invoke_agent ClauseCheck (fixed)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "bea34d23b134bce8",
+    "name": "invoke_agent clausecheck-v2-fixed",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694020.98149,
-    "end_timestamp": 1797694021.685729,
+    "start_timestamp": 1798130495.966178,
+    "end_timestamp": 1798130496.678511,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1057,7 +1057,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1069,7 +1069,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1082,7 +1082,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -1110,11 +1110,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a5d00a649262e6a5",
+        "value": "bea34d23b134bce8",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1146,7 +1146,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1160,14 +1160,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "933340b1e55090ea",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b72493aad0a3f3c4",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.686062,
-    "end_timestamp": 1797694021.811304,
-    "parent_span_id": "8e5c0d65fe844bf3",
+    "start_timestamp": 1798130496.678917,
+    "end_timestamp": 1798130496.80561,
+    "parent_span_id": "9d724d665550c792",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1194,7 +1194,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1214,7 +1214,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1250,11 +1250,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "8e5c0d65fe844bf3",
+        "value": "9d724d665550c792",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1286,7 +1286,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1300,14 +1300,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8415f42cc037cb2f",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "a0a6e320850a69bc",
     "name": "execute_tool verify_invoice_math",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.811496,
-    "end_timestamp": 1797694021.951784,
-    "parent_span_id": "8e5c0d65fe844bf3",
+    "start_timestamp": 1798130496.805855,
+    "end_timestamp": 1798130496.946214,
+    "parent_span_id": "9d724d665550c792",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1326,7 +1326,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1346,7 +1346,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1358,11 +1358,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "8e5c0d65fe844bf3",
+        "value": "9d724d665550c792",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1394,7 +1394,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1408,14 +1408,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "b59ed0af6b22a91a",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "8c73d29ef459b8ef",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694021.952082,
-    "end_timestamp": 1797694022.09237,
-    "parent_span_id": "8e5c0d65fe844bf3",
+    "start_timestamp": 1798130496.946521,
+    "end_timestamp": 1798130497.086858,
+    "parent_span_id": "9d724d665550c792",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1442,7 +1442,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1462,7 +1462,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1498,11 +1498,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "8e5c0d65fe844bf3",
+        "value": "9d724d665550c792",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1534,7 +1534,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1548,13 +1548,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "8e5c0d65fe844bf3",
-    "name": "invoke_agent ClauseCheck (fixed)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "9d724d665550c792",
+    "name": "invoke_agent clausecheck-v2-fixed",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694021.685938,
-    "end_timestamp": 1797694022.092529,
+    "start_timestamp": 1798130496.678788,
+    "end_timestamp": 1798130497.08708,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1573,7 +1573,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1585,7 +1585,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1598,7 +1598,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -1626,11 +1626,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "8e5c0d65fe844bf3",
+        "value": "9d724d665550c792",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1662,7 +1662,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1676,14 +1676,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9291ba644ef4d8eb",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b41af86b324d8735",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694022.092853,
-    "end_timestamp": 1797694022.224705,
-    "parent_span_id": "a1d44359390ae8d2",
+    "start_timestamp": 1798130497.087465,
+    "end_timestamp": 1798130497.219203,
+    "parent_span_id": "84588571a393ec37",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1710,7 +1710,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1730,7 +1730,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1766,11 +1766,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "a1d44359390ae8d2",
+        "value": "84588571a393ec37",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1802,7 +1802,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1816,14 +1816,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "84264c49a086f1e0",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "8e4a145bdcf8eb40",
     "name": "execute_tool draft_redline",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694022.2249,
-    "end_timestamp": 1797694022.285095,
-    "parent_span_id": "a1d44359390ae8d2",
+    "start_timestamp": 1798130497.219456,
+    "end_timestamp": 1798130497.279719,
+    "parent_span_id": "84588571a393ec37",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1842,7 +1842,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1862,7 +1862,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1874,11 +1874,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a1d44359390ae8d2",
+        "value": "84588571a393ec37",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -1910,7 +1910,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -1924,14 +1924,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "b0d3bb85bc827407",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "ab16bc72127af03e",
     "name": "execute_tool draft_redline",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694022.285301,
-    "end_timestamp": 1797694022.345506,
-    "parent_span_id": "a1d44359390ae8d2",
+    "start_timestamp": 1798130497.279984,
+    "end_timestamp": 1798130497.340249,
+    "parent_span_id": "84588571a393ec37",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -1950,7 +1950,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -1970,7 +1970,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -1982,11 +1982,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a1d44359390ae8d2",
+        "value": "84588571a393ec37",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2018,7 +2018,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -2032,14 +2032,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "b4cd5ea7690faa18",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "8d44bdf5c752a271",
     "name": "execute_tool draft_redline",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694022.345711,
-    "end_timestamp": 1797694022.405928,
-    "parent_span_id": "a1d44359390ae8d2",
+    "start_timestamp": 1798130497.34053,
+    "end_timestamp": 1798130497.403139,
+    "parent_span_id": "84588571a393ec37",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2058,7 +2058,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2078,7 +2078,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2090,11 +2090,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a1d44359390ae8d2",
+        "value": "84588571a393ec37",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2126,7 +2126,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -2140,14 +2140,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "bcd9f9d7c0d3c381",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b2efc6e8f543c15b",
     "name": "chat gpt-4o-mini",
     "status": "ok",
     "is_segment": false,
-    "start_timestamp": 1797694022.406173,
-    "end_timestamp": 1797694022.551439,
-    "parent_span_id": "a1d44359390ae8d2",
+    "start_timestamp": 1798130497.403447,
+    "end_timestamp": 1798130497.548773,
+    "parent_span_id": "84588571a393ec37",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2174,7 +2174,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2194,7 +2194,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2230,11 +2230,11 @@
         "type": "integer"
       },
       "sentry.segment.id": {
-        "value": "a1d44359390ae8d2",
+        "value": "84588571a393ec37",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2266,7 +2266,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -2280,13 +2280,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "a1d44359390ae8d2",
-    "name": "invoke_agent ClauseCheck (fixed)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "84588571a393ec37",
+    "name": "invoke_agent clausecheck-v2-fixed",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694022.092739,
-    "end_timestamp": 1797694022.55159,
+    "start_timestamp": 1798130497.087335,
+    "end_timestamp": 1798130497.548968,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2305,7 +2305,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2317,7 +2317,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2330,7 +2330,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -2358,11 +2358,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "a1d44359390ae8d2",
+        "value": "84588571a393ec37",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2394,7 +2394,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -2408,14 +2408,14 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "9fc3cb631accccf7",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "b3f7a33b2a5a0d41",
     "name": "execute_tool verify_invoice_math",
     "status": "error",
     "is_segment": false,
-    "start_timestamp": 1797694022.551935,
-    "end_timestamp": 1797694022.692207,
-    "parent_span_id": "97dd919cb2e3cb2f",
+    "start_timestamp": 1798130497.549346,
+    "end_timestamp": 1798130497.691152,
+    "parent_span_id": "987b0d46c21b31e5",
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2434,7 +2434,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2454,7 +2454,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2470,11 +2470,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "97dd919cb2e3cb2f",
+        "value": "987b0d46c21b31e5",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2506,7 +2506,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {
@@ -2520,13 +2520,13 @@
     }
   },
   {
-    "trace_id": "8dd18b730f334f229c0bbaef5a769921",
-    "span_id": "97dd919cb2e3cb2f",
-    "name": "invoke_agent ClauseCheck (fixed)",
+    "trace_id": "1de95b7e52a94ee68b8c191622cfcf4a",
+    "span_id": "987b0d46c21b31e5",
+    "name": "invoke_agent clausecheck-v2-fixed",
     "status": "ok",
     "is_segment": true,
-    "start_timestamp": 1797694022.551799,
-    "end_timestamp": 1797694022.692404,
+    "start_timestamp": 1798130497.549222,
+    "end_timestamp": 1798130497.691401,
     "attributes": {
       "sentry.origin": {
         "value": "manual",
@@ -2545,7 +2545,7 @@
         "type": "string"
       },
       "gen_ai.agent.name": {
-        "value": "ClauseCheck (fixed)",
+        "value": "clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.pipeline.name": {
@@ -2557,7 +2557,7 @@
         "type": "string"
       },
       "thread.id": {
-        "value": "140107459307392",
+        "value": "140167337731968",
         "type": "string"
       },
       "thread.name": {
@@ -2570,7 +2570,7 @@
       },
       "process.command_args": {
         "value": [
-          "/workspace/bounty/drafts/sentry_agent_tracing/clausecheck/demo.py",
+          "/tmp/clausecheck_upgrade/clausecheck/demo.py",
           "--mode",
           "both"
         ],
@@ -2598,11 +2598,11 @@
         "type": "string"
       },
       "sentry.segment.id": {
-        "value": "97dd919cb2e3cb2f",
+        "value": "987b0d46c21b31e5",
         "type": "string"
       },
       "sentry.segment.name": {
-        "value": "invoke_agent ClauseCheck (fixed)",
+        "value": "invoke_agent clausecheck-v2-fixed",
         "type": "string"
       },
       "gen_ai.conversation.id": {
@@ -2634,7 +2634,7 @@
         "type": "string"
       },
       "sentry.release": {
-        "value": "clausecheck@0.1.0",
+        "value": "clausecheck@0.2.0-fixed",
         "type": "string"
       },
       "user.id": {

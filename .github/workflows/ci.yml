@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Run offline demo (buggy + fixed) and build interactive report
+        run: |
+          python -m clausecheck.demo --mode both --fast
+          python -m clausecheck.report
+
+      - name: Verify regression metrics and report output
+        run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          summary = json.loads(Path("traces/summary.json").read_text(encoding="utf-8"))
+          bm = summary["buggy"]["metrics"]
+          fm = summary["fixed"]["metrics"]
+
+          token_reduction = (1 - fm["input_tokens"] / bm["input_tokens"]) * 100.0
+          assert token_reduction > 90.0, f"Expected >90% token reduction, got {token_reduction:.2f}%"
+          assert bm["input_tokens"] == 24195, f"Unexpected buggy tokens: {bm['input_tokens']}"
+          assert fm["input_tokens"] == 1746, f"Unexpected fixed tokens: {fm['input_tokens']}"
+          assert summary["buggy"]["turns"][1]["invoice_overcharge_eur"] == 0.0
+          assert summary["fixed"]["turns"][1]["invoice_overcharge_eur"] == 420.0
+          assert summary["fixed"]["turns"][1]["invoice_overcharge_usd"] == 453.6
+          assert bm["tool_counts"]["verify_invoice_math"] == 3
+          assert bm["tool_error_spans"] == 0
+          assert fm["tool_error_spans"] >= 1
+          assert summary["fixed"]["bad_currency_error_caught"] is True
+          assert fm["nested_tools_under_chat"] == 0
+
+          html = Path("reports/trace_comparison.html").read_text(encoding="utf-8")
+          assert len(html) > 10_000, "Generated report unexpectedly small"
+          for marker in ("24,195", "1,746", "420.00", "CurrencyRateLookupError", "conv_northwind_fixed_001"):
+              assert marker in html, f"Missing expected marker in report: {marker}"
+
+          print(f"CI regression checks passed: -{token_reduction:.1f}% tokens, EUR 420.00 caught, guardrail active.")
+          EOF
