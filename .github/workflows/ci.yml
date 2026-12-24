@@ -34,6 +34,7 @@ jobs:
       - name: Run offline demo (buggy + fixed) and build interactive report
         run: |
           python -m clausecheck.demo --mode both --fast
+          python -m clausecheck.gauntlet --mode both
           python -m clausecheck.report
 
       - name: Verify regression metrics and report output
@@ -61,8 +62,26 @@ jobs:
 
           html = Path("reports/trace_comparison.html").read_text(encoding="utf-8")
           assert len(html) > 10_000, "Generated report unexpectedly small"
-          for marker in ("24,195", "1,746", "420.00", "CurrencyRateLookupError", "conv_northwind_fixed_001"):
+          for marker in ("24,195", "1,746", "420.00", "CurrencyRateLookupError", "conv_northwind_fixed_001", "Agent Gauntlet"):
               assert marker in html, f"Missing expected marker in report: {marker}"
 
           print(f"CI regression checks passed: -{token_reduction:.1f}% tokens, EUR 420.00 caught, guardrail active.")
+          EOF
+
+      - name: Run Agent Gauntlet CI Gate (12 bilingual adversarial attacks)
+        run: |
+          python -m clausecheck.gauntlet --mode both
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          gauntlet = json.loads(Path("traces/gauntlet_results.json").read_text(encoding="utf-8"))
+          assert gauntlet["total_mutations"] == 12, f"Expected 12 mutations, got {gauntlet['total_mutations']}"
+          buggy = gauntlet["modes"]["buggy"]
+          fixed = gauntlet["modes"]["fixed"]
+          assert buggy["missed"] > 0, f"Expected v1-buggy to reproduce misses, got {buggy['score']}"
+          assert fixed["caught"] == 12 and fixed["missed"] == 0, (
+              f"Gauntlet CI Gate FAILED: v2-fixed scored {fixed['score']} (must be 12/12)"
+          )
+          print(f"Agent Gauntlet CI Gate PASSED: v1-buggy={buggy['score']} vs v2-fixed={fixed['score']} (0 misses).")
           EOF
